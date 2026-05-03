@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#047857">
+    <title>Consolidated Independent Local Restaurants • Greater Chicago Area • myTech.Today</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        /* ============ THEME TOKENS ============ */
+        :root, [data-theme="light"] {
+            --bg:#f6f8fb; --bg-elev:#fff; --bg-sub:#f1f5f9;
+            --fg:#0f172a; --fg-muted:#475569; --fg-subtle:#94a3b8;
+            --border:#e2e8f0; --accent:#047857; --accent-strong:#065f46;
+            --accent-soft:#d1fae5; --accent-fg:#fff;
+            --header-grad:linear-gradient(135deg,#047857 0%,#0f766e 100%);
+            --shadow-sm:0 1px 2px rgba(15,23,42,.06);
+            --shadow-md:0 6px 18px rgba(15,23,42,.08);
+            --shadow-lg:0 18px 50px rgba(15,23,42,.14);
+            --base:16px;
+        }
+        [data-theme="dark"] {
+            --bg:#0b1220; --bg-elev:#172033; --bg-sub:#0f1729;
+            --fg:#e6edf7; --fg-muted:#9aa8bd; --fg-subtle:#6b7a92;
+            --border:#27324a; --accent:#10b981; --accent-strong:#34d399;
+            --accent-soft:#064e3b; --accent-fg:#04221a;
+            --header-grad:linear-gradient(135deg,#064e3b 0%,#0f3a3a 100%);
+            --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+            --shadow-md:0 6px 18px rgba(0,0,0,.5);
+            --shadow-lg:0 18px 50px rgba(0,0,0,.65);
+        }
+        [data-theme="large"] {
+            --bg:#fffdf6; --bg-elev:#fff; --bg-sub:#fef6df;
+            --fg:#0f172a; --fg-muted:#1f2937; --fg-subtle:#374151;
+            --border:#cbd5e1; --accent:#065f46; --accent-strong:#064e3b;
+            --accent-soft:#a7f3d0; --accent-fg:#fff;
+            --header-grad:linear-gradient(135deg,#065f46 0%,#0f766e 100%);
+            --shadow-sm:0 2px 6px rgba(0,0,0,.12);
+            --shadow-md:0 8px 22px rgba(0,0,0,.16);
+            --shadow-lg:0 22px 60px rgba(0,0,0,.22);
+            --base:20px;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --bg:#0b1220; --bg-elev:#172033; --bg-sub:#0f1729;
+                --fg:#e6edf7; --fg-muted:#9aa8bd; --fg-subtle:#6b7a92;
+                --border:#27324a; --accent:#10b981; --accent-strong:#34d399;
+                --accent-soft:#064e3b; --accent-fg:#04221a;
+                --header-grad:linear-gradient(135deg,#064e3b 0%,#0f3a3a 100%);
+            }
+        }
+
+        /* ============ BASE ============ */
+        *,*::before,*::after { box-sizing:border-box; }
+        html { font-size:var(--base); scroll-behavior:smooth; }
+        body {
+            font-family:'Inter',system-ui,-apple-system,sans-serif;
+            background:var(--bg)!important; color:var(--fg)!important;
+            margin:0; line-height:1.55; -webkit-font-smoothing:antialiased;
+            transition:background .25s ease,color .25s ease;
+        }
+        [data-theme="large"] body { line-height:1.75; letter-spacing:.01em; }
+        img,svg { max-width:100%; }
+
+        /* ============ TAILWIND TOKEN OVERRIDES ============ */
+        .bg-slate-50 { background:var(--bg)!important; }
+        .bg-white,.bg-white\/20,.bg-white\/10 { background:var(--bg-elev)!important; }
+        .bg-slate-50.text-slate-800 { background:var(--bg)!important; }
+        .text-slate-800,.text-slate-700 { color:var(--fg)!important; }
+        .text-slate-500,.text-slate-600 { color:var(--fg-muted)!important; }
+        .text-slate-400 { color:var(--fg-subtle)!important; }
+        .border-slate-100,.border-slate-200,.border-slate-300 { border-color:var(--border)!important; }
+        .divide-slate-100 > * + * { border-color:var(--border)!important; }
+        .shadow-sm { box-shadow:var(--shadow-sm)!important; }
+        .shadow-xl,.shadow-2xl { box-shadow:var(--shadow-lg)!important; }
+
+        /* Header gradient */
+        .bg-gradient-to-r.from-emerald-700 { background:var(--header-grad)!important; }
+        .bg-gradient-to-r .bg-white\/10,
+        .bg-gradient-to-r .bg-white\/20 { background:rgba(255,255,255,.14)!important; }
+
+        /* Emerald accents */
+        .bg-emerald-600,.bg-emerald-700 { background:var(--accent)!important; color:var(--accent-fg)!important; }
+        .hover\:bg-emerald-700:hover { background:var(--accent-strong)!important; }
+        .hover\:bg-emerald-100:hover { background:var(--accent-soft)!important; color:var(--accent-strong)!important; }
+        .text-emerald-600,.text-emerald-700 { color:var(--accent)!important; }
+        .border-emerald-500,.focus\:border-emerald-500:focus { border-color:var(--accent)!important; }
+
+        /* Inputs */
+        input,select,textarea {
+            background:var(--bg-elev)!important; color:var(--fg)!important;
+            border:1px solid var(--border)!important;
+        }
+        input::placeholder,textarea::placeholder { color:var(--fg-subtle)!important; }
+
+        /* ============ TABLE ============ */
+        .table-container {
+            max-height:70vh; overflow:auto; -webkit-overflow-scrolling:touch;
+            border-radius:inherit; background:var(--bg-elev);
+        }
+        #restaurant-table { width:100%; border-collapse:separate; border-spacing:0; }
+        #restaurant-table thead tr { background:var(--accent-strong)!important; }
+        #restaurant-table th {
+            position:sticky; top:0; z-index:10;
+            background:var(--accent-strong)!important; color:#fff;
+            font-weight:600; text-align:left; white-space:nowrap;
+        }
+        #restaurant-table tbody tr { background:var(--bg-elev); transition:background .15s; }
+        #restaurant-table tbody tr:hover { background:var(--bg-sub); }
+        #restaurant-table tbody td { vertical-align:middle; color:var(--fg); }
+
+        /* ============ CARDS / MODALS ============ */
+        .restaurant-card { transition:transform .2s,box-shadow .2s; background:var(--bg-elev); }
+        .restaurant-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+        .modal { background:var(--bg-elev)!important; color:var(--fg)!important; animation:modalPop .25s ease-out; }
+        @keyframes modalPop { from{transform:scale(.96);opacity:0;} to{transform:scale(1);opacity:1;} }
+        .highlight { animation:highlight 1.5s ease-in-out; }
+        @keyframes highlight { 0%,100%{background:var(--bg-elev);} 50%{background:var(--accent-soft);} }
+        .custom-checkbox { transition:all .2s cubic-bezier(.4,0,.2,1); }
+
+        /* ============ THEME SWITCHER ============ */
+        .theme-switch {
+            display:inline-flex; background:rgba(255,255,255,.18);
+            backdrop-filter:blur(8px); border-radius:999px; padding:4px; gap:2px;
+        }
+        .theme-switch button {
+            border:0; background:transparent; color:#fff;
+            padding:.5rem .85rem; border-radius:999px;
+            font-size:.78rem; font-weight:600; cursor:pointer;
+            transition:background .18s,color .18s;
+            display:inline-flex; align-items:center; gap:.35rem;
+        }
+        .theme-switch button:hover { background:rgba(255,255,255,.2); }
+        .theme-switch button.active { background:#fff; color:var(--accent-strong); }
+
+        /* ============ SCROLLBAR ============ */
+        .table-container::-webkit-scrollbar { width:10px; height:10px; }
+        .table-container::-webkit-scrollbar-track { background:var(--bg-sub); }
+        .table-container::-webkit-scrollbar-thumb { background:var(--fg-subtle); border-radius:10px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background:var(--fg-muted); }
+
+        /* ============ FOCUS / A11Y ============ */
+        :focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width:1280px) {
+            .max-w-screen-2xl { max-width:100%; }
+        }
+        @media (max-width:1024px) {
+            .px-8 { padding-left:1.25rem!important; padding-right:1.25rem!important; }
+            .theme-switch button span { display:none; }
+        }
+        /* General narrow / tablet */
+        @media (max-width:768px) {
+            html { font-size:calc(var(--base) * .94); }
+            .px-8 { padding-left:1rem!important; padding-right:1rem!important; }
+            .py-8 { padding-top:1.25rem!important; padding-bottom:1.25rem!important; }
+            #restaurant-table th,#restaurant-table td { padding:.65rem .55rem!important; font-size:.85rem; }
+            .max-w-screen-2xl .h-8.w-px { display:none; }
+            .text-3xl { font-size:1.5rem!important; }
+            .text-2xl { font-size:1.25rem!important; }
+            .rounded-3xl { border-radius:18px!important; }
+            .h-12 { height:auto!important; padding-top:.6rem!important; padding-bottom:.6rem!important; }
+        }
+
+        /* PORTRAIT phone: show ONLY Name(2) | Phone(4) | Website(8) | Directions(9) */
+        @media (max-width:768px) and (orientation:portrait) {
+            #restaurant-table th:nth-child(1),#restaurant-table td:nth-child(1),
+            #restaurant-table th:nth-child(3),#restaurant-table td:nth-child(3),
+            #restaurant-table th:nth-child(5),#restaurant-table td:nth-child(5),
+            #restaurant-table th:nth-child(6),#restaurant-table td:nth-child(6),
+            #restaurant-table th:nth-child(7),#restaurant-table td:nth-child(7) { display:none!important; }
+            #restaurant-table th:nth-child(2) { width:auto; }
+            #restaurant-table th:nth-child(4),#restaurant-table td:nth-child(4) { white-space:nowrap; }
+            #restaurant-table th:nth-child(8),#restaurant-table td:nth-child(8),
+            #restaurant-table th:nth-child(9),#restaurant-table td:nth-child(9) { width:48px; text-align:center; padding-left:.25rem!important; padding-right:.25rem!important; }
+            #restaurant-table td:nth-child(2) { font-weight:600; }
+            #restaurant-table td:nth-child(4) a { color:var(--accent); font-variant-numeric:tabular-nums; }
+        }
+
+        /* LANDSCAPE phone (iPhone 12-17 Pro Max: 896-1000+ pt wide; future Pro Max ~1050) */
+        @media (orientation:landscape) and (max-height:500px),
+               (orientation:landscape) and (max-width:1100px) and (max-height:600px) {
+            html { font-size:calc(var(--base) * .88); }
+            body {
+                padding-left:env(safe-area-inset-left);
+                padding-right:env(safe-area-inset-right);
+            }
+            .px-8 { padding-left:.85rem!important; padding-right:.85rem!important; }
+            .py-6,.py-8 { padding-top:.55rem!important; padding-bottom:.55rem!important; }
+            .py-4 { padding-top:.4rem!important; padding-bottom:.4rem!important; }
+            .mb-8 { margin-bottom:.75rem!important; }
+            .gap-4 { gap:.55rem!important; }
+            .text-3xl { font-size:1.3rem!important; }
+            .text-2xl { font-size:1.1rem!important; }
+            .text-lg { font-size:.95rem!important; }
+            .h-10,.h-12 { height:auto!important; min-height:36px;
+                          padding-top:.4rem!important; padding-bottom:.4rem!important; }
+            .px-5 { padding-left:.8rem!important; padding-right:.8rem!important; }
+            .px-6,.px-8 { padding-left:1rem!important; padding-right:1rem!important; }
+            .theme-switch button { padding:.35rem .55rem; }
+            .theme-switch button span { display:none; }
+            /* Compact, full-fit table: hide checkbox(1) + address(5) */
+            #restaurant-table th,#restaurant-table td {
+                padding:.45rem .4rem!important; font-size:.78rem!important;
+            }
+            #restaurant-table th:nth-child(1),#restaurant-table td:nth-child(1),
+            #restaurant-table th:nth-child(5),#restaurant-table td:nth-child(5) { display:none!important; }
+            #restaurant-table th:nth-child(8),#restaurant-table td:nth-child(8),
+            #restaurant-table th:nth-child(9),#restaurant-table td:nth-child(9) { width:42px; text-align:center; }
+            .table-container { max-height:calc(100vh - 12rem); }
+            /* Compact footer */
+            .site-footer { margin-top:1.25rem; }
+            .site-footer__inner { padding:1.25rem 1rem .75rem; gap:1rem; grid-template-columns:1fr 1fr; }
+            .site-footer__heading { font-size:.7rem; }
+            .site-footer__blurb,.site-footer__about,.site-footer__hours,
+            .site-footer__list a,.site-footer__address { font-size:.82rem; }
+        }
+
+        /* Safe-area: notch / Dynamic Island / home-indicator (iPhone X-onwards, incl. 2024-2026 models) */
+        @supports (padding:env(safe-area-inset-top)) {
+            .bg-gradient-to-r.from-emerald-700 {
+                padding-top:env(safe-area-inset-top);
+                padding-left:env(safe-area-inset-left);
+                padding-right:env(safe-area-inset-right);
+            }
+            .site-footer__bottom { padding-bottom:calc(1.25rem + env(safe-area-inset-bottom)); }
+            .site-footer__inner {
+                padding-left:max(1.25rem,env(safe-area-inset-left));
+                padding-right:max(1.25rem,env(safe-area-inset-right));
+            }
+        }
+
+        /* Prevent iOS auto-zoom on form focus (font-size <16px triggers it) */
+        @media (max-width:1024px) {
+            input,select,textarea { font-size:16px!important; }
+        }
+
+        /* Large mode amplifies hit targets */
+        [data-theme="large"] #restaurant-table th,
+        [data-theme="large"] #restaurant-table td { padding:1.15rem 1rem; font-size:1.05rem; }
+        [data-theme="large"] button,
+        [data-theme="large"] input,
+        [data-theme="large"] select,
+        [data-theme="large"] textarea { min-height:54px; font-size:1.05rem; }
+        [data-theme="large"] .text-xs { font-size:.92rem!important; }
+        [data-theme="large"] .text-sm { font-size:1rem!important; }
+        [data-theme="large"] .rounded-3xl { border-radius:22px!important; }
+
+        /* ============ HEADER POLISH ============ */
+        .bg-gradient-to-r.from-emerald-700 {
+            position:relative;
+            box-shadow:var(--shadow-md);
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+        .bg-gradient-to-r.from-emerald-700::after {
+            content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+            background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+            opacity:.35; pointer-events:none;
+        }
+        .bg-gradient-to-r.from-emerald-700 h1 {
+            font-weight:700; letter-spacing:-.02em;
+            text-shadow:0 1px 2px rgba(0,0,0,.18);
+        }
+        .bg-gradient-to-r.from-emerald-700 .rounded-2xl {
+            box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.6);
+        }
+
+        /* ============ BRANDED FOOTER ============ */
+        .site-footer {
+            margin-top:4rem;
+            background:linear-gradient(180deg,var(--bg-elev) 0%,var(--bg-sub) 100%);
+            color:var(--fg);
+            border-top:1px solid var(--border);
+            box-shadow:0 -4px 24px rgba(15,23,42,.05);
+        }
+        [data-theme="dark"] .site-footer {
+            background:linear-gradient(180deg,#0c1426 0%,#070d1a 100%);
+        }
+        .site-footer__inner {
+            max-width:1400px; margin:0 auto;
+            padding:3rem 2rem 2rem;
+            display:grid; gap:2.25rem;
+            grid-template-columns:1.4fr 1fr 1.1fr 1.2fr;
+        }
+        .site-footer__col h3 { margin:0 0 .9rem; }
+        .site-footer__heading {
+            font-size:.78rem; font-weight:700; letter-spacing:.12em;
+            text-transform:uppercase; color:var(--accent);
+        }
+        .site-footer__heading--sub { margin-top:1.1rem!important; }
+        .site-footer__logo {
+            display:flex; align-items:center; gap:.85rem; margin-bottom:.85rem;
+        }
+        .site-footer__mark {
+            width:46px; height:46px; flex:0 0 46px;
+            background:var(--accent); color:#fff;
+            border-radius:14px;
+            display:inline-flex; align-items:center; justify-content:center;
+            font-size:1.5rem;
+            box-shadow:var(--shadow-md);
+        }
+        .site-footer__name {
+            margin:0; font-size:1.35rem; font-weight:700;
+            letter-spacing:-.02em; color:var(--fg);
+        }
+        .site-footer__tagline {
+            margin:.1rem 0 0; font-size:.85rem; font-weight:600;
+            color:var(--accent); letter-spacing:.01em;
+        }
+        .site-footer__blurb,
+        .site-footer__about,
+        .site-footer__hours { font-size:.92rem; color:var(--fg-muted); line-height:1.6; margin:0 0 1rem; }
+        .site-footer__list { list-style:none; padding:0; margin:0; }
+        .site-footer__list li { margin:.4rem 0; }
+        .site-footer__list a,
+        .site-footer__address a,
+        .site-footer__cta {
+            color:var(--fg-muted); text-decoration:none;
+            transition:color .15s;
+        }
+        .site-footer__list a:hover,
+        .site-footer__address a:hover { color:var(--accent); }
+        .site-footer__address { font-style:normal; font-size:.92rem; color:var(--fg-muted); }
+        .site-footer__address p { margin:.45rem 0; display:flex; align-items:flex-start; gap:.55rem; }
+        .site-footer__address i { color:var(--accent); margin-top:.22rem; width:14px; text-align:center; }
+        .site-footer__social { display:flex; gap:.6rem; margin-top:.5rem; }
+        .site-footer__social a {
+            width:38px; height:38px; border-radius:50%;
+            background:var(--bg-sub); color:var(--fg-muted);
+            display:inline-flex; align-items:center; justify-content:center;
+            transition:background .15s,color .15s,transform .15s;
+            border:1px solid var(--border);
+        }
+        .site-footer__social a:hover {
+            background:var(--accent); color:#fff; transform:translateY(-2px);
+            border-color:var(--accent);
+        }
+        .site-footer__cta {
+            display:inline-flex; align-items:center; gap:.5rem;
+            margin-top:.4rem; padding:.6rem 1.1rem;
+            background:var(--accent); color:#fff!important;
+            border-radius:999px; font-weight:600; font-size:.88rem;
+            box-shadow:var(--shadow-sm);
+        }
+        .site-footer__cta:hover { background:var(--accent-strong); transform:translateY(-1px); }
+        .site-footer__bottom {
+            border-top:1px solid var(--border);
+            padding:1.25rem 2rem;
+            text-align:center;
+            font-size:.82rem; color:var(--fg-subtle);
+            background:var(--bg-sub);
+        }
+        .site-footer__bottom p { margin:.2rem 0; }
+        .site-footer__bottom a { color:var(--fg-muted); text-decoration:none; }
+        .site-footer__bottom a:hover { color:var(--accent); }
+        .site-footer__fineprint { font-size:.75rem; opacity:.85; }
+
+        @media (max-width:1024px) {
+            .site-footer__inner { grid-template-columns:1fr 1fr; padding:2.5rem 1.5rem 1.5rem; }
+        }
+        @media (max-width:600px) {
+            .site-footer__inner { grid-template-columns:1fr; gap:1.75rem; padding:2rem 1.25rem 1.25rem; }
+            .site-footer__bottom { padding:1rem 1.25rem; }
+        }
+        [data-theme="large"] .site-footer__heading { font-size:.95rem; }
+        [data-theme="large"] .site-footer__blurb,
+        [data-theme="large"] .site-footer__about,
+        [data-theme="large"] .site-footer__address,
+        [data-theme="large"] .site-footer__list a,
+        [data-theme="large"] .site-footer__bottom { font-size:1.05rem; }
+
+        /* ============ FilmBuff Studios fixed CTA ============ */
+        .filmbuff-btn {
+            position:fixed; bottom:1.5rem; right:1.5rem; z-index:999;
+            display:inline-flex; align-items:center; gap:.55rem;
+            padding:.72rem 1.35rem; border-radius:999px;
+            background:#12100a; color:#f0c040;
+            font-weight:700; font-size:.85rem; letter-spacing:.05em;
+            text-decoration:none; box-shadow:0 8px 28px rgba(0,0,0,.55);
+            border:1px solid rgba(240,192,64,.35);
+            transition:background .2s,color .2s,transform .2s,box-shadow .2s;
+        }
+        .filmbuff-btn:hover {
+            background:#f0c040; color:#12100a;
+            transform:translateY(-3px); box-shadow:0 14px 36px rgba(240,192,64,.4);
+        }
+        /* ============ AI Token Guardian fixed CTA ============ */
+        .ai-token-btn {
+            position:fixed; bottom:1.5rem; left:1.5rem; z-index:999;
+            display:inline-flex; align-items:center; gap:.55rem;
+            padding:.72rem 1.35rem; border-radius:999px;
+            background:#0a1a0f; color:#10b981;
+            font-weight:700; font-size:.85rem; letter-spacing:.05em;
+            text-decoration:none; box-shadow:0 8px 28px rgba(0,0,0,.55);
+            border:1px solid rgba(16,185,129,.35);
+            transition:background .2s,color .2s,transform .2s,box-shadow .2s;
+        }
+        .ai-token-btn:hover {
+            background:#10b981; color:#0a1a0f;
+            transform:translateY(-3px); box-shadow:0 14px 36px rgba(16,185,129,.4);
+        }
+
+        /* ============ Table resize handle ============ */
+        .table-resize-handle {
+            height:7px; cursor:ns-resize;
+            background:linear-gradient(transparent,var(--border));
+            transition:background .15s;
+        }
+        .table-resize-handle:hover { background:var(--accent-soft); }
+
+        /* ============ Details Dialog (IndexedDB-backed form) ============ */
+        .dd-head {
+            display:flex; justify-content:space-between; align-items:flex-start;
+            gap:1.25rem; padding-bottom:1rem;
+            border-bottom:1px solid color-mix(in srgb, var(--fg) 12%, transparent);
+        }
+        .dd-title {
+            font-size:1.85rem; font-weight:700; line-height:1.15;
+            color:var(--fg); letter-spacing:-.01em; margin:0;
+        }
+        .dd-sub { color:var(--accent); font-weight:500; margin:.2rem 0 0; }
+        .dd-price { text-align:right; flex-shrink:0; }
+        .dd-price__val {
+            font-size:2.25rem; font-weight:800; color:var(--accent);
+            line-height:1; font-variant-numeric:tabular-nums;
+        }
+        .dd-status {
+            display:inline-block; margin-top:.4rem; padding:.2rem .65rem;
+            font-size:.65rem; font-weight:700; letter-spacing:.12em;
+            border-radius:999px; text-transform:uppercase;
+        }
+        .dd-status--complete    { background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent); }
+        .dd-status--in_progress { background:#fef3c7; color:#92400e; }
+        .dd-status--blocked     { background:#fee2e2; color:#991b1b; }
+        .dd-status--pending     { background:color-mix(in srgb, var(--fg) 8%, transparent); color:var(--fg); }
+        [data-theme="dark"] .dd-status--in_progress { background:#78350f; color:#fcd34d; }
+        [data-theme="dark"] .dd-status--blocked     { background:#7f1d1d; color:#fecaca; }
+
+        .dd-meta {
+            display:grid; grid-template-columns:1fr 1fr; gap:.55rem 1.25rem;
+            padding:1rem 0 1.25rem; font-size:.92rem;
+        }
+        .dd-meta > div { display:flex; align-items:center; gap:.55rem; min-width:0; }
+        .dd-meta i { color:var(--accent); width:1.05rem; text-align:center; }
+        .dd-meta a { color:var(--fg); font-weight:500; text-decoration:none; word-break:break-all; }
+        .dd-meta a:hover { color:var(--accent); text-decoration:underline; }
+        .dd-meta__full { grid-column:1 / -1; }
+        @media (max-width:600px) { .dd-meta { grid-template-columns:1fr; } }
+
+        .dd-form { display:flex; flex-direction:column; gap:1.1rem; margin-top:.25rem; }
+        .dd-group {
+            border:1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+            border-radius:14px; padding:1rem 1.1rem 1.1rem;
+            background:color-mix(in srgb, var(--fg) 3%, transparent);
+        }
+        .dd-group legend {
+            padding:.15rem .65rem; font-size:.72rem; font-weight:700;
+            letter-spacing:.14em; text-transform:uppercase; color:var(--accent);
+            background:var(--bg); border-radius:999px;
+            border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+        .dd-group legend i { margin-right:.4rem; }
+        .dd-grid {
+            display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+            gap:.85rem 1rem; margin-top:.4rem;
+        }
+        @media (max-width:640px) { .dd-grid { grid-template-columns:1fr; } }
+
+        .dd-field { display:flex; flex-direction:column; gap:.3rem; min-width:0; }
+        .dd-field--full { grid-column:1 / -1; }
+        .dd-field > span {
+            font-size:.7rem; font-weight:700; letter-spacing:.1em;
+            text-transform:uppercase; color:color-mix(in srgb, var(--fg) 65%, transparent);
+        }
+        .dd-field input,
+        .dd-field select,
+        .dd-field textarea {
+            width:100%; padding:.6rem .75rem;
+            background:var(--bg); color:var(--fg);
+            border:1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+            border-radius:10px; font:inherit; font-size:.95rem;
+            transition:border-color .15s, box-shadow .15s, background .15s;
+        }
+        .dd-field textarea { resize:vertical; min-height:72px; line-height:1.45; }
+        .dd-field input:focus,
+        .dd-field select:focus,
+        .dd-field textarea:focus {
+            outline:none; border-color:var(--accent);
+            box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+            background:var(--bg);
+        }
+        .dd-field input::placeholder,
+        .dd-field textarea::placeholder { color:color-mix(in srgb, var(--fg) 40%, transparent); }
+
+        .dd-link {
+            display:grid; grid-template-columns:1fr 2fr auto; gap:.5rem;
+            margin-bottom:.55rem;
+        }
+        .dd-link input {
+            padding:.55rem .7rem; background:var(--bg); color:var(--fg);
+            border:1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+            border-radius:10px; font:inherit; font-size:.92rem;
+        }
+        .dd-link input:focus {
+            outline:none; border-color:var(--accent);
+            box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+        }
+        .dd-link__rm {
+            width:36px; border:none; border-radius:10px; cursor:pointer;
+            background:color-mix(in srgb, #ef4444 12%, transparent); color:#dc2626;
+            transition:background .15s, color .15s;
+        }
+        .dd-link__rm:hover { background:#ef4444; color:#fff; }
+        @media (max-width:540px) { .dd-link { grid-template-columns:1fr auto; } .dd-link input[data-lk="title"] { grid-column:1 / -1; } }
+
+        .dd-add {
+            margin-top:.25rem; padding:.5rem .9rem; cursor:pointer;
+            font:inherit; font-size:.85rem; font-weight:600;
+            color:var(--accent); background:transparent;
+            border:1px dashed color-mix(in srgb, var(--accent) 50%, transparent);
+            border-radius:10px; transition:background .15s, color .15s;
+        }
+        .dd-add:hover { background:var(--accent); color:#fff; border-style:solid; }
+        .dd-empty { font-size:.85rem; color:color-mix(in srgb, var(--fg) 50%, transparent); margin:.2rem 0 .5rem; }
+
+        .dd-saved {
+            position:sticky; bottom:0; align-self:flex-end;
+            padding:.55rem 1rem; border-radius:999px;
+            background:var(--accent); color:#fff; font-weight:600; font-size:.85rem;
+            opacity:0; transform:translateY(8px) scale(.96);
+            transition:opacity .25s, transform .25s; pointer-events:none;
+            box-shadow:0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent);
+        }
+        .dd-saved--show { opacity:1; transform:translateY(0) scale(1); }
+
+        [data-theme="large"] .dd-title { font-size:2.15rem; }
+        [data-theme="large"] .dd-field input,
+        [data-theme="large"] .dd-field select,
+        [data-theme="large"] .dd-field textarea,
+        [data-theme="large"] .dd-link input { font-size:1.05rem; padding:.7rem .85rem; }
+        [data-theme="large"] .dd-field > span,
+        [data-theme="large"] .dd-group legend { font-size:.85rem; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- HEADER -->
+    <div class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 py-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-white text-emerald-700 rounded-2xl flex items-center justify-center text-3xl shadow-inner flex-shrink-0">🍽️</div>
+                <div>
+                    <h1 class="text-3xl font-bold tracking-tighter">myTech.Today</h1>
+                    <p class="text-emerald-100 text-lg -mt-1">Consolidated Independent Restaurant Directory</p>
+                </div>
+            </div>
+            
+
+            <div class="flex items-center gap-3">
+                <a href="https://mytech.today" target="_blank" 
+                   class="flex items-center gap-2 bg-white text-emerald-700 px-5 h-10 rounded-3xl font-semibold hover:bg-emerald-100 transition-colors">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>mytech.today</span>
+                </a>
+                <a href="tel:8477674914"
+                   class="flex items-center gap-2 bg-white text-emerald-700 px-5 h-10 rounded-3xl font-semibold hover:bg-emerald-100 transition-colors">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>(847) 767-4914</span>
+                </a>
+                <div class="theme-switch" role="group" aria-label="Display mode">
+                    <button type="button" data-mode="light" onclick="setTheme('light')" title="Light mode" aria-label="Light mode">
+                        <i class="fa-solid fa-sun"></i><span>Light</span>
+                    </button>
+                    <button type="button" data-mode="dark" onclick="setTheme('dark')" title="Dark mode" aria-label="Dark mode">
+                        <i class="fa-solid fa-moon"></i><span>Dark</span>
+                    </button>
+                    <button type="button" data-mode="large" onclick="setTheme('large')" title="Large mode (high readability)" aria-label="Large mode for elderly users">
+                        <i class="fa-solid fa-text-height"></i><span>Large</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-screen-2xl mx-auto px-8 py-8">
+        
+        <!-- UPPER ROW: Data operations + live summary -->
+        <div class="flex flex-wrap gap-3 mb-4 items-center">
+            <button onclick="exportToCSV()" class="h-10 px-5 bg-emerald-600 hover:bg-emerald-700 text-white font-medium flex items-center gap-2 rounded-3xl transition-colors shadow-sm text-sm">
+                <i class="fa-solid fa-download"></i><span>EXPORT CSV</span>
+            </button>
+            <button onclick="exportData()" class="h-10 px-5 bg-emerald-800 hover:bg-emerald-900 text-white font-medium flex items-center gap-2 rounded-3xl transition-colors shadow-sm text-sm">
+                <i class="fa-solid fa-database"></i><span>EXPORT DATA</span>
+            </button>
+            <button onclick="importData()" class="h-10 px-5 bg-teal-600 hover:bg-teal-700 text-white font-medium flex items-center gap-2 rounded-3xl transition-colors shadow-sm text-sm">
+                <i class="fa-solid fa-upload"></i><span>IMPORT DATA</span>
+            </button>
+            <input type="file" id="import-data-file" accept=".json" class="hidden" onchange="handleImportData(event)">
+            <button onclick="showBlockedPanel()" class="h-10 px-5 bg-slate-700 hover:bg-slate-800 text-white font-medium flex items-center gap-2 rounded-3xl transition-colors shadow-sm text-sm">
+                <i class="fa-solid fa-ban"></i><span>BLOCKED</span>
+                <span id="blocked-count-badge" class="ml-1 bg-white text-slate-700 text-xs font-mono px-2 py-0.5 rounded-3xl">0</span>
+            </button>
+            <button onclick="resetAllData()" class="h-10 px-5 text-red-500 hover:text-red-600 font-medium flex items-center gap-2 border border-red-200 hover:border-red-300 rounded-3xl transition-colors text-sm">
+                <i class="fa-solid fa-trash"></i><span>RESET ALL DATA</span>
+            </button>
+            <!-- Live summary: count + status stats -->
+            <div class="ml-auto flex items-center gap-3 text-xs font-medium flex-wrap">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span id="result-count-display" class="font-semibold text-emerald-700">— results</span>
+                <div id="status-summary" class="flex items-center gap-3 text-slate-600"></div>
+            </div>
+        </div>
+
+        <!-- LOWER ROW: Search + filters (immediately above table) -->
+        <div class="flex flex-col lg:flex-row gap-4 mb-8 items-end">
+            <div class="flex-1">
+                <label class="text-xs font-medium tracking-widest text-slate-500 mb-1 block">SEARCH RESTAURANTS</label>
+                <div class="relative">
+                    <input id="search-input" type="text" placeholder="Restaurant name, cuisine, city, or address..."
+                           onkeyup="if(event.keyCode===13) filterTable()"
+                           class="w-full px-5 py-4 border border-slate-200 focus:border-emerald-500 rounded-3xl text-lg focus:outline-none bg-white shadow-sm">
+                    <i onclick="filterTable()" class="fa-solid fa-magnifying-glass absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 cursor-pointer"></i>
+                </div>
+            </div>
+            <div class="w-full lg:w-72">
+                <label class="text-xs font-medium tracking-widest text-slate-500 mb-1 block">FILTER BY CITY</label>
+                <select id="city-filter" onchange="filterTable()" class="w-full px-5 py-4 border border-slate-200 focus:border-emerald-500 rounded-3xl text-lg focus:outline-none bg-white shadow-sm">
+                    <option value="">All Cities</option>
+                </select>
+            </div>
+            <div class="w-full lg:w-60">
+                <label class="text-xs font-medium tracking-widest text-slate-500 mb-1 block">STATUS FILTER</label>
+                <select id="status-filter" onchange="filterTable()" class="w-full px-5 py-4 border border-slate-200 focus:border-emerald-500 rounded-3xl text-lg focus:outline-none bg-white shadow-sm">
+                    <option value="">All Statuses</option>
+                    <option value="default">Default</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="complete">Complete</option>
+                </select>
+            </div>
+            <button onclick="resetFilters()" class="h-12 px-8 text-slate-500 hover:text-slate-700 font-medium flex items-center gap-2 border border-slate-200 hover:border-slate-300 rounded-3xl transition-colors">
+                <i class="fa-solid fa-rotate-right"></i><span>RESET FILTERS</span>
+            </button>
+        </div>
+
+        <!-- TABLE -->
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100" id="table-wrapper">
+            <div class="table-container" id="table-container">
+                <table class="w-full" id="restaurant-table">
+                    <thead>
+                        <tr class="bg-emerald-700 text-white text-left">
+                            <!-- New checkbox column (non-sortable) -->
+                            <th class="w-12 px-4 text-center font-medium"></th>
+                            <th onclick="sortTable(0)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors">RESTAURANT NAME <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th onclick="sortTable(1)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors">CITY <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th onclick="sortTable(2)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors">PHONE <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th onclick="sortTable(3)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors">ADDRESS <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th onclick="sortTable(4)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors">CUISINE <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th onclick="sortTable(5)" class="px-8 py-5 font-medium cursor-pointer hover:bg-emerald-600 transition-colors text-center">PRICE <i class="fa-solid fa-sort text-xs ml-1"></i></th>
+                            <th class="px-8 py-5 font-medium text-center">WEBSITE</th>
+                            <th class="px-4 py-5 font-medium text-center w-12">MAPS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body" class="text-sm divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+            <!-- Drag handle for vertical resize -->
+            <div id="table-resize-handle" class="table-resize-handle" title="Drag to resize table height" aria-hidden="true"></div>
+        </div>
+
+    </div>
+
+    <!-- BRANDED FOOTER (myTech.Today) -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="site-footer__inner">
+            <div class="site-footer__col site-footer__brand">
+                <div class="site-footer__logo">
+                    <span class="site-footer__mark" aria-hidden="true">🍽️</span>
+                    <div>
+                        <h2 class="site-footer__name">myTech.Today</h2>
+                        <p class="site-footer__tagline">Safe. Secure. Support. Solutions.</p>
+                    </div>
+                </div>
+                <p class="site-footer__blurb">
+                    Locally owned IT consulting and managed services for small and mid-sized businesses across the Greater Chicago area &mdash; in business since 2016.
+                </p>
+                <div class="site-footer__social" aria-label="Social links">
+                    <a href="https://www.facebook.com/1myTechToday" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://twitter.com/myTech_Today" target="_blank" rel="noopener" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://mytech.today" target="_blank" rel="noopener" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+                </div>
+            </div>
+
+            <div class="site-footer__col">
+                <h3 class="site-footer__heading">IT Services</h3>
+                <ul class="site-footer__list">
+                    <li><a href="https://mytech.today/services/" target="_blank" rel="noopener">Managed IT</a></li>
+                    <li><a href="https://mytech.today/services/" target="_blank" rel="noopener">Data Center &amp; Cloud</a></li>
+                    <li><a href="https://mytech.today/services/" target="_blank" rel="noopener">Infrastructure</a></li>
+                    <li><a href="https://mytech.today/services/" target="_blank" rel="noopener">Custom Projects</a></li>
+                    <li><a href="https://mytech.today/services/" target="_blank" rel="noopener">Additional Services</a></li>
+                </ul>
+            </div>
+
+            <div class="site-footer__col">
+                <h3 class="site-footer__heading">Contact</h3>
+                <address class="site-footer__address">
+                    <p><i class="fa-solid fa-location-dot"></i> 830 W IL-22 #296<br>Lake Zurich, IL 60047</p>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:8477674914">(847) 767-4914</a></p>
+                    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:sales@mytech.today">sales@mytech.today</a></p>
+                </address>
+                <h3 class="site-footer__heading site-footer__heading--sub">Hours</h3>
+                <p class="site-footer__hours">Mon&ndash;Fri&nbsp;9:00&nbsp;AM&ndash;5:00&nbsp;PM<br>Sat&nbsp;10:00&nbsp;AM&ndash;5:00&nbsp;PM</p>
+            </div>
+
+            <div class="site-footer__col">
+                <h3 class="site-footer__heading">About This Directory</h3>
+                <p class="site-footer__about">
+                    A free resource by myTech.Today &mdash; 412 deduplicated, independent, family-owned restaurants across Chicago Loop, McHenry County, North Shore, Western Suburbs, Schaumburg, and Barrington. National chains excluded.
+                </p>
+                <a href="https://mytech.today" target="_blank" rel="noopener" class="site-footer__cta">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Visit mytech.today
+                </a>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; <span id="footer-year">2026</span> myTech.Today &mdash; Lake Zurich, IL &middot; <a href="tel:8477674914">(847) 767-4914</a> &middot; <a href="mailto:sales@mytech.today">sales@mytech.today</a></p>
+            <p class="site-footer__fineprint">Built as a single self-contained file &middot; Phones &amp; websites verified where available &middot; Strictly independent &amp; family-owned</p>
+        </div>
+    </footer>
+
+    <!-- DETAIL MODAL -->
+    <div onclick="if(event.target.id==='detail-modal')hideModal()" id="detail-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white max-w-3xl w-full mx-4 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-8 pt-8 pb-6 overflow-y-auto" id="modal-content" style="flex:1 1 auto;">
+                <!-- JS injected -->
+            </div>
+            <!-- Sticky Save & Close footer -->
+            <div style="flex:0 0 auto;position:sticky;bottom:0;background:var(--bg-elev);padding:1rem 2rem;border-top:1px solid var(--border);text-align:right;">
+                <button onclick="saveAndCloseDetail()" style="padding:.75rem 2rem;background:var(--accent);color:var(--accent-fg);font-weight:700;border:none;border-radius:999px;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 40%,transparent);transition:background .15s,transform .15s;" onmouseover="this.style.background='var(--accent-strong)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--accent)';this.style.transform=''">
+                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOCKED RESTAURANTS MODAL / PANEL -->
+    <div onclick="if(event.target.id==='blocked-modal')hideBlockedModal()" id="blocked-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white max-w-2xl w-full mx-4 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-8 pt-8 pb-6 flex-1 overflow-hidden flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <div>
+                        <h2 class="text-3xl font-semibold flex items-center gap-3">
+                            <i class="fa-solid fa-ban text-slate-400"></i>
+                            Blocked Restaurants
+                        </h2>
+                        <p id="blocked-modal-count" class="text-emerald-600 font-mono text-sm mt-1"></p>
+                    </div>
+                    <button onclick="hideBlockedModal()" class="text-slate-400 hover:text-slate-600">
+                        <i class="fa-solid fa-xmark text-2xl"></i>
+                    </button>
+                </div>
+                
+                <p class="text-slate-500 text-sm mb-3">One restaurant name per line (exact match). These are hidden from the main table but preserved in data.</p>
+                
+                <textarea id="blocked-textarea" 
+                          class="flex-1 w-full p-5 border border-slate-200 rounded-3xl font-mono text-sm focus:border-emerald-500 focus:outline-none resize-none shadow-inner"
+                          placeholder="Enter restaurant names to block (one per line)..."></textarea>
+                
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="bulkBlockVisible()" 
+                            class="flex-1 lg:flex-none px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white rounded-3xl font-medium flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add All Visible (Current Selection)</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="px-8 py-6 border-t bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex gap-3">
+                    <button onclick="saveBlockedList()" 
+                            class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-3xl flex items-center gap-2">
+                        <i class="fa-solid fa-save"></i>
+                        <span>Save Changes</span>
+                    </button>
+                    <button onclick="clearAllBlocked()" 
+                            class="px-8 py-3 text-red-600 hover:bg-red-50 font-medium rounded-3xl flex items-center gap-2 border border-red-200">
+                        <i class="fa-solid fa-trash"></i>
+                        <span>Clear All</span>
+                    </button>
+                </div>
+                
+                <div class="flex gap-3">
+                    <button onclick="exportBlockedList()" 
+                            class="px-6 py-3 border border-slate-300 hover:bg-white font-medium rounded-3xl flex items-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        Export TXT
+                    </button>
+                    <label onclick="this.querySelector('input').click()" 
+                           class="px-6 py-3 border border-slate-300 hover:bg-white font-medium rounded-3xl flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-upload"></i>
+                        Import TXT
+                        <input type="file" id="import-blocked-file" accept=".txt" class="hidden" onchange="importBlockedList(event)">
+                    </label>
+                </div>
+                
+                <button onclick="hideBlockedModal()" 
+                        class="px-8 py-3 text-slate-500 hover:text-slate-700 font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TAILWIND INIT
+        function initTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+
+        // FULL CONSOLIDATED RESTAURANT DATA (unchanged)
+        let allRestaurants = [
+            // Algonquin (5 entries)
+            {id:1, name:"Bold American Fare", city:"Algonquin", phone:"(847) 658-5600", address:"8 S Main St, Algonquin, IL 60102", cuisine:"American / Comfort Food", price:"$$", website:"https://www.boldamericanfare.com/"},
+            {id:2, name:"Cucina Bella", city:"Algonquin", phone:"(847) 458-2504", address:"119 S Main St, Algonquin, IL 60102", cuisine:"Italian / Steakhouse", price:"$$$", website:"https://www.cucinabellaalgonquin.com/"},
+            {id:3, name:"Montarra", city:"Algonquin", phone:"(847) 458-0505", address:"1000 S Randall Rd, Algonquin, IL 60102", cuisine:"Contemporary American", price:"$$$", website:"https://www.montarra.com/"},
+            {id:4, name:"Port Edward Restaurant", city:"Algonquin", phone:"(847) 658-5441", address:"20 W Algonquin Rd, Algonquin, IL 60102", cuisine:"Seafood / American", price:"$$$", website:"https://portedward.com/"},
+            {id:5, name:"The Black Bear Bistro", city:"Algonquin", phone:"(224) 678-9449", address:"107 S Main St, Algonquin, IL 60102", cuisine:"American / Modern Bistro", price:"$$", website:"https://www.theblackbearbistro.com/"},
+            // Barrington (11 entries)
+            {id:6, name:"Bowlful of Korea", city:"Barrington", phone:"(224) 385-3608", address:"126 W Main St, Barrington, IL 60010", cuisine:"Korean Fusion / Sushi Bars", price:"$$", website:"https://bowlfulofkorea.com/"},
+            {id:7, name:"Canteen Restaurant", city:"Barrington", phone:"(847) 382-0900", address:"214 S Hough St, Barrington, IL 60010", cuisine:"American / Diner / Comfort Food", price:"$$", website:"http://www.canteenrestaurant.com/"},
+            {id:8, name:"Ciao Baby!", city:"Barrington", phone:"(847) 381-3555", address:"232 E Main St, Barrington, IL 60010", cuisine:"Italian", price:"$$", website:"https://ciaobaby.net/"},
+            {id:9, name:"Frantonio's Italian Deli & Cafe", city:"Barrington", phone:"(847) 382-2997", address:"108 Barrington Commons Ct, Barrington, IL 60010", cuisine:"Italian Deli / Cafe", price:"$", website:"https://www.frantonios.com/"},
+            {id:10, name:"Pizza Factory A Chicago Pizzeria", city:"Barrington", phone:"(847) 381-6740", address:"101 W Northwest Hwy, Barrington, IL 60010", cuisine:"Pizza / Italian", price:"$", website:"https://pizzafactorypizza.com/"},
+            {id:11, name:"PL8 Restaurant", city:"Barrington", phone:"(847) 382-1988", address:"736 W Northwest Hwy, Barrington, IL 60010", cuisine:"Asian Fusion", price:"$$", website:"https://www.pl8restaurant.com/"},
+            {id:12, name:"Region Kitchen and Bar", city:"Barrington", phone:"(224) 848-4005", address:"718 W Northwest Hwy, Barrington, IL 60010", cuisine:"Contemporary American", price:"$$$", website:"https://regionrestaurant.com/"},
+            {id:13, name:"Sergio's Pizza", city:"Barrington", phone:"(847) 382-1199", address:"207 W Northwest Hwy Ste A, Barrington, IL 60010", cuisine:"Italian / Pizza", price:"$$", website:"https://www.barringtonsergios.com/"},
+            {id:14, name:"Shakou Barrington", city:"Barrington", phone:"(224) 655-2853", address:"121 W Main St, Barrington, IL 60010", cuisine:"Modern Asian / Sushi", price:"$$$", website:"https://www.shakourestaurants.com/"},
+            {id:15, name:"Southern Belle's Pancake House", city:"Barrington", phone:"(847) 387-4290", address:"210 S Cook St, Barrington, IL 60010", cuisine:"American Breakfast / Pancakes", price:"$$", website:"https://southernbellespancakes.com/"},
+            {id:16, name:"Yankee Doodle Inn Bar & Grill", city:"Barrington", phone:"(847) 381-1098", address:"311 E Main St, Barrington, IL 60010", cuisine:"American Comfort / Bar & Grill", price:"$$", website:"https://www.yankeedoodleinn.com/"},
+            // Cary (5 entries)
+            {id:17, name:"Cary Ale House & Brewing Company", city:"Cary", phone:"(847) 639-7244", address:"208 W Main St, Cary, IL 60013", cuisine:"American / Brewpub", price:"$$", website:"https://www.caryalehousebrewing.com/"},
+            {id:18, name:"Galati's Restaurant", city:"Cary", phone:"(847) 516-3663", address:"124 S Main St, Cary, IL 60013", cuisine:"Italian / Fried Chicken / Pizza", price:"$$", website:"https://galatispizza.com/"},
+            {id:19, name:"The Pizza Stop", city:"Cary", phone:"(224) 357-8996", address:"286 Cary Algonquin Rd, Cary, IL 60013", cuisine:"Pizza / Italian", price:"$", website:"https://www.pizzastopcary.com/"},
+            {id:20, name:"Tracks", city:"Cary", phone:"(847) 639-6064", address:"108 W Main St, Cary, IL 60013", cuisine:"American / Comfort Food / Bar", price:"$$", website:"http://www.tracksbarandgrill.com/"},
+            {id:21, name:"Uncle Jerry's Pizza Company", city:"Cary", phone:"(224) 888-8663", address:"7 Jandus Rd, Cary, IL 60013", cuisine:"Pizza / Italian", price:"$", website:"https://www.unclejerryspizzacompany.com/"},
+            // Chicago (44 entries)
+            {id:22, name:"Acanto", city:"Chicago", phone:"(312) 578-0763", address:"18 S Michigan Ave, Chicago, IL 60603", cuisine:"Italian / Wine Bar", price:"$$", website:"https://www.acantochicago.com/"},
+            {id:23, name:"Boar's Head Cafe", city:"Chicago", phone:"(312) 759-2233", address:"210 W Lake St, Chicago, IL 60601", cuisine:"American / Deli / Family-Owned", price:"$", website:"https://www.boarsheadcafechicago.com/"},
+            {id:24, name:"Brightwok Kitchen", city:"Chicago", phone:"(312) 583-0729", address:"21 E Adams St, Chicago, IL 60603", cuisine:"Asian Fusion / Healthy", price:"$", website:"https://brightwok.com/"},
+            {id:25, name:"Cafecito", city:"Chicago", phone:"(312) 922-3333", address:"26 S Wabash Ave, Chicago, IL 60603", cuisine:"Cuban / Cafe / Sandwiches", price:"$", website:"https://iheartcafecito.com/"},
+            {id:26, name:"Club Lago", city:"Chicago", phone:"(312) 332-9200", address:"331 W Superior St, Chicago, IL 60654", cuisine:"Italian / Historic Family-Owned", price:"$$", website:"https://clublago.com/"},
+            {id:27, name:"Da Local Boy", city:"Chicago", phone:"", address:"335 S Franklin St, Chicago, IL 60606", cuisine:"Hawaiian / Casual", price:"$$", website:"https://dalocalboy.com/"},
+            {id:28, name:"Doc B's Restaurant + Bar", city:"Chicago", phone:"(312) 999-9300", address:"55 E Grand Ave, Chicago, IL 60611", cuisine:"American / Contemporary", price:"$$", website:"https://www.docbsrestaurant.com/"},
+            {id:29, name:"Emerald Loop Bar & Grill", city:"Chicago", phone:"(312) 263-0200", address:"216 N Wabash Ave, Chicago, IL 60601", cuisine:"American / Pub", price:"$$", website:"https://emeraldloop.com/"},
+            {id:30, name:"Eppels Restaurant", city:"Chicago", phone:"(312) 922-2206", address:"554 W Roosevelt Rd, Chicago, IL 60607", cuisine:"American / Diner", price:"$", website:"https://www.eppelschicago.com/"},
+            {id:31, name:"Etc.", city:"Chicago", phone:"", address:"Loop Area, Chicago, IL", cuisine:"Southern / American", price:"$$", website:"https://www.etc-chicago.com/"},
+            {id:32, name:"Exchequer Restaurant & Pub", city:"Chicago", phone:"(312) 939-5633", address:"226 S Wabash Ave, Chicago, IL 60604", cuisine:"American / Pub / Italian", price:"$$", website:"https://exchequerpub.com/"},
+            {id:33, name:"Formento's", city:"Chicago", phone:"(312) 690-7295", address:"925 W Randolph St, Chicago, IL 60607", cuisine:"Italian", price:"$$$", website:"https://formentos.com/"},
+            {id:34, name:"Francois Frankie", city:"Chicago", phone:"(312) 600-9659", address:"222 W Randolph St, Chicago, IL 60606", cuisine:"American Brasserie / Carousel Bar", price:"$$$", website:"https://www.carouselbar.com/"},
+            {id:35, name:"Gene & Georgetti", city:"Chicago", phone:"(312) 527-3718", address:"500 N Franklin St, Chicago, IL 60654", cuisine:"Italian Steakhouse", price:"$$$", website:"https://geneandgeorgetti.com/"},
+            {id:36, name:"Green Street Local", city:"Chicago", phone:"(312) 226-6565", address:"130 S Green St, Chicago, IL 60607", cuisine:"American / Sports Lounge / Local", price:"$$", website:"https://greenstreetlocal.com/"},
+            {id:37, name:"Il Porcellino", city:"Chicago", phone:"(312) 595-0800", address:"59 W Hubbard St, Chicago, IL 60654", cuisine:"Italian-American", price:"$$", website:"https://ilporcellinochicago.com/"},
+            {id:38, name:"Italian Village (The Village)", city:"Chicago", phone:"(312) 332-7005", address:"71 W Monroe St, Chicago, IL 60603", cuisine:"Italian", price:"$$", website:"https://www.thevillage-chicago.com/"},
+            {id:39, name:"J.P. Graziano Grocery", city:"Chicago", phone:"(312) 666-4587", address:"901 W Randolph St, Chicago, IL 60607", cuisine:"Italian Deli / Sandwiches / Family-Owned (since 1937)", price:"$", website:"https://jpgraziano.com/"},
+            {id:40, name:"La Catedral Cafe & Restaurant", city:"Chicago", phone:"(312) 363-3387", address:"10 S LaSalle St, Chicago, IL 60603", cuisine:"Mexican / Cafe", price:"$", website:"https://lacatedralcafe.com/"},
+            {id:41, name:"La Scarola", city:"Chicago", phone:"(312) 243-1740", address:"721 W Grand Ave, Chicago, IL 60654", cuisine:"Italian / Family-Owned Neighborhood", price:"$$", website:"https://lascarola.com/"},
+            {id:42, name:"Lou Mitchell's", city:"Chicago", phone:"(312) 939-3111", address:"565 W Jackson Blvd, Chicago, IL 60661", cuisine:"American / Diner / Family-Owned (since 1923)", price:"$", website:"https://loumitchells.com/"},
+            {id:43, name:"Miller's Pub", city:"Chicago", phone:"(312) 263-4988", address:"134 S Wabash Ave, Chicago, IL 60603", cuisine:"American / Pub / Local Icon (since 1935)", price:"$$", website:"https://www.millerspub.com/"},
+            {id:44, name:"MingHin Cuisine", city:"Chicago", phone:"", address:"Loop Area, Chicago, IL", cuisine:"Chinese / Dim Sum", price:"$$", website:"https://www.minghincuisine.com/"},
+            {id:45, name:"Momento Cantina", city:"Chicago", phone:"(312) 363-3136", address:"36 E Monroe St, Chicago, IL 60603", cuisine:"Mexican / Cantina", price:"$$", website:"https://www.momentocantina.com/"},
+            {id:46, name:"Monk's Pub", city:"Chicago", phone:"(312) 357-6665", address:"205 W Lake St, Chicago, IL 60601", cuisine:"American / Pub / Local Icon", price:"$$", website:"https://monkspub.com/"},
+            {id:47, name:"Nia Restaurant", city:"Chicago", phone:"(312) 226-3110", address:"803 W Randolph St, Chicago, IL 60607", cuisine:"Contemporary American / West Loop", price:"$$$", website:""},
+            {id:48, name:"Oasis Cafe", city:"Chicago", phone:"(312) 443-9534", address:"21 N Wabash Ave, Chicago, IL 60602", cuisine:"Mediterranean / Hidden Gem", price:"$", website:"https://www.oasiscafechicago.com/"},
+            {id:49, name:"Petterino's", city:"Chicago", phone:"(312) 422-0150", address:"150 N Dearborn St, Chicago, IL 60601", cuisine:"Italian", price:"$$", website:"https://petterinos.com/"},
+            {id:50, name:"Pinched on the River", city:"Chicago", phone:"(312) 527-3700", address:"443 E Illinois St, Chicago, IL 60611", cuisine:"Mediterranean / Eclectic", price:"$$", website:"https://pinchedmedgrill.com/"},
+            {id:51, name:"Quartino Ristorante", city:"Chicago", phone:"(312) 698-5000", address:"626 N State St, Chicago, IL 60654", cuisine:"Italian / Wine Bar", price:"$$", website:"https://quartinoristorante.com/"},
+            {id:52, name:"Remington's", city:"Chicago", phone:"(312) 782-6000", address:"201 E Randolph St, Chicago, IL 60601", cuisine:"American Steakhouse / Grill", price:"$$$", website:"https://www.remingtonschicago.com/"},
+            {id:53, name:"River Roast", city:"Chicago", phone:"(312) 822-0100", address:"315 N LaSalle Dr, Chicago, IL 60654", cuisine:"American", price:"$$$", website:"https://www.riverroastchicago.com/"},
+            {id:54, name:"Roanoke Restaurant", city:"Chicago", phone:"(312) 361-3800", address:"11 S LaSalle St, Chicago, IL 60603", cuisine:"American / Tavern / Upscale", price:"$$", website:"https://www.theroanokerestaurant.com/"},
+            {id:55, name:"South Branch Tavern & Grille", city:"Chicago", phone:"(312) 765-0708", address:"100 S Wacker Dr, Chicago, IL 60606", cuisine:"American", price:"$$", website:"https://www.southbranchchicago.com/"},
+            {id:56, name:"South Water Kitchen", city:"Chicago", phone:"(312) 236-9300", address:"203 N Wabash Ave, Chicago, IL 60601", cuisine:"American / Contemporary", price:"$$", website:"https://www.southwaterkitchen.com/"},
+            {id:57, name:"The Berghoff Restaurant", city:"Chicago", phone:"(312) 427-3170", address:"17 W Adams St, Chicago, IL 60603", cuisine:"German / American", price:"$$", website:"https://www.theberghoff.com/"},
+            {id:58, name:"The Dearborn", city:"Chicago", phone:"(312) 384-1242", address:"145 N Dearborn St, Chicago, IL 60602", cuisine:"New American", price:"$$", website:"https://www.thedearborntavern.com/"},
+            {id:59, name:"The Gage", city:"Chicago", phone:"(312) 372-4243", address:"24 S Michigan Ave, Chicago, IL 60603", cuisine:"American / Gastropub", price:"$$", website:"https://www.thegagechicago.com/"},
+            {id:60, name:"The Loyalist", city:"Chicago", phone:"(312) 895-8300", address:"177 N Ada St, Chicago, IL 60607", cuisine:"American / West Loop", price:"$$$", website:"https://www.theloyalistchicago.com/"},
+            {id:61, name:"The Purple Pig", city:"Chicago", phone:"(312) 464-1744", address:"444 N Michigan Ave, Chicago, IL 60611", cuisine:"Mediterranean / Tapas", price:"$$$", website:"https://thepurplepigrestaurantgroup.com/"},
+            {id:62, name:"Trattoria No. 10", city:"Chicago", phone:"(312) 984-1718", address:"10 N Dearborn St, Chicago, IL 60602", cuisine:"Italian", price:"$$$", website:"http://www.trattoriaten.com/"},
+            {id:63, name:"Vol 39", city:"Chicago", phone:"(312) 604-9909", address:"39 S LaSalle St, Chicago, IL 60603", cuisine:"American / Cocktail Lounge / Intimate", price:"$$", website:"https://volume39.com/"},
+            {id:64, name:"Volare Ristorante Italiano", city:"Chicago", phone:"(312) 410-9900", address:"340 W Superior St, Chicago, IL 60654", cuisine:"Italian", price:"$$", website:"https://www.volarerestaurant.com/"},
+            {id:65, name:"Wishbone", city:"Chicago", phone:"(312) 850-2663", address:"161 N Jefferson St, Chicago, IL 60661", cuisine:"Southern / American / Family-Owned", price:"$$", website:"https://www.wishbonechicago.com/"},
+            // Crystal Lake (29 entries)
+            {id:66, name:"1776 Restaurant", city:"Crystal Lake", phone:"(815) 356-1776", address:"397 W Virginia St, Crystal Lake, IL 60014", cuisine:"Contemporary American / Farm-to-Table", price:"$$$", website:"https://1776restaurant.com/"},
+            {id:67, name:"Antigua Mexican Restaurant", city:"Crystal Lake", phone:"(815) 526-3078", address:"1500 Carlemont Dr, Crystal Lake, IL 60014", cuisine:"Mexican", price:"$$", website:"https://antiguamexicangrill.com/"},
+            {id:68, name:"Around the Clock Restaurant", city:"Crystal Lake", phone:"(815) 459-2100", address:"5011 Northwest Hwy, Crystal Lake, IL 60014", cuisine:"American Diner / Bakery", price:"$", website:"https://www.aroundtheclockrestaurant.com/"},
+            {id:69, name:"Benedict's La Strata", city:"Crystal Lake", phone:"(815) 459-6500", address:"40 N. Williams Street, Crystal Lake, IL 60014", cuisine:"American / Breakfast / Brunch", price:"$$", website:"https://benedictseggs.com/"},
+            {id:70, name:"Chen Chinese Cuisine", city:"Crystal Lake", phone:"(815) 356-8899", address:"6100 Northwest Hwy, Crystal Lake, IL 60014", cuisine:"Chinese", price:"$$", website:"https://www.chenchinesecuisine.com/"},
+            {id:71, name:"Conscious Cup", city:"Crystal Lake", phone:"(815) 356-0115", address:"2375 S Randall Rd, Crystal Lake, IL 60014", cuisine:"Cafe / Coffee / Light Fare", price:"$", website:"https://consciouscup.com/"},
+            {id:72, name:"Crystal Lake Brewing", city:"Crystal Lake", phone:"(779) 220-9288", address:"150 N Main St, Crystal Lake, IL 60014", cuisine:"American / Brewpub Fare", price:"$$", website:"https://www.crystallakebrew.com/"},
+            {id:73, name:"Crystal Lake Junction", city:"Crystal Lake", phone:"(815) 588-9038", address:"88 Railroad St Unit B, Crystal Lake, IL 60014", cuisine:"American / Modern Diner", price:"$$", website:""},
+            {id:74, name:"da Baffone Cucina Italiana", city:"Crystal Lake", phone:"(815) 893-6149", address:"111 N Main St, Crystal Lake, IL 60014", cuisine:"Italian", price:"$$", website:"https://dabaffonecucinaitaliana.com/"},
+            {id:75, name:"Duke's Alehouse and Kitchen", city:"Crystal Lake", phone:"(815) 356-9980", address:"110 N Main St, Crystal Lake, IL 60014", cuisine:"American / Gastropub", price:"$$", website:"https://www.thedukeabides.com/"},
+            {id:76, name:"FOI Flavors Of India", city:"Crystal Lake", phone:"", address:"Crystal Lake, IL 60014", cuisine:"Indian", price:"$$", website:"https://www.foicaryil.com/"},
+            {id:77, name:"Georgio's Pizza", city:"Crystal Lake", phone:"(815) 459-8888", address:"100 W Woodstock St, Crystal Lake, IL 60014", cuisine:"Pizza / Italian / Tavern Style", price:"$", website:"https://georgiospizza.com/"},
+            {id:78, name:"Grounds Coffee", city:"Crystal Lake", phone:"(815) 900-1339", address:"89 N Williams St, Crystal Lake, IL 60014", cuisine:"Cafe / Coffee", price:"$", website:"https://www.groundscb.com/"},
+            {id:79, name:"Jameson's Charhouse", city:"Crystal Lake", phone:"(815) 459-4800", address:"446 W Virginia St, Crystal Lake, IL 60014", cuisine:"Steakhouse / American", price:"$$$", website:"https://jamesons-charhouse.com/"},
+            {id:80, name:"Jude's Cocktails and Nosh", city:"Crystal Lake", phone:"(815) 575-8337", address:"19 Williams St, Crystal Lake, IL 60014", cuisine:"American / Small Plates", price:"$$$", website:"https://www.judescocktails.com/"},
+            {id:81, name:"Krystal Thai", city:"Crystal Lake", phone:"(815) 444-0004", address:"230 W Virginia St, Crystal Lake, IL 60014", cuisine:"Thai / Asian", price:"$$", website:"https://krystalthai.com/"},
+            {id:82, name:"Labemi's Tavern & Restaurant", city:"Crystal Lake", phone:"(815) 459-3336", address:"109 N Main St, Crystal Lake, IL 60014", cuisine:"American / Tavern", price:"$$", website:"https://labemis.com/"},
+            {id:83, name:"Lake Roots", city:"Crystal Lake", phone:"(815) 893-6240", address:"475 W Virginia St, Crystal Lake, IL 60014", cuisine:"American / Farm-to-Table", price:"$$", website:"https://lakerootscl.com/"},
+            {id:84, name:"Las Cazuelitas", city:"Crystal Lake", phone:"(815) 893-0802", address:"21 Crystal Lake Plaza, Crystal Lake, IL 60014", cuisine:"Mexican", price:"$$", website:"https://lascazuelitasbarandgrill.com/"},
+            {id:85, name:"Margaritas Restaurant Bar", city:"Crystal Lake", phone:"", address:"Crystal Lake, IL 60014", cuisine:"Mexican", price:"$$", website:"https://www.margaritasbarandgrill.com/"},
+            {id:86, name:"Moontime Smokin' Que", city:"Crystal Lake", phone:"(779) 994-7119", address:"88 Railroad St, Crystal Lake, IL 60014", cuisine:"BBQ / Southern", price:"$$", website:"https://moontimebbq.com/"},
+            {id:87, name:"Pinemoor Pizza", city:"Crystal Lake", phone:"(815) 459-0046", address:"11 Crystal Lake Plaza, Crystal Lake, IL 60014", cuisine:"Pizza / Tavern Style", price:"$", website:"https://www.pinemoorpizza.com/"},
+            {id:88, name:"Sideouts Sports Tavern", city:"IslandLake", phone:"(847) 526-7174", address:"4018 Roberts Road, Island Lake, IL 60042", cuisine:"American / Sports Bar", price:"$$", website:"https://www.3dsideouts.com/"},
+            {id:89, name:"Taqueria Las Cumbres", city:"Crystal Lake", phone:"(815) 455-8200", address:"93 Grant St, Crystal Lake, IL 60014", cuisine:"Mexican", price:"$", website:"https://www.taquerialascumbres.com/"},
+            {id:90, name:"The Chick & The Pig", city:"Crystal Lake", phone:"", address:"Crystal Lake, IL 60014", cuisine:"American / Comfort Food", price:"$$", website:""},
+            {id:91, name:"The Quarry Crystal Lake", city:"Crystal Lake", phone:"(815) 893-0036", address:"5517 Northwest Hwy, Crystal Lake, IL 60014", cuisine:"American / Pub", price:"$$", website:"https://www.thequarrycablepark.com/"},
+            {id:92, name:"Tony's Cafe", city:"Crystal Lake", phone:"(815) 477-8118", address:"1030 S McHenry Ave, Crystal Lake, IL 60014", cuisine:"American Breakfast / Cafe", price:"$", website:"http://www.tonyscafebreakfastallday.com/"},
+            {id:93, name:"Uncle D's Bar & Grille", city:"Crystal Lake", phone:"", address:"Crystal Lake, IL 60014", cuisine:"American / Bar & Grill", price:"$$", website:""},
+            {id:94, name:"Vine & Plate", city:"Crystal Lake", phone:"(815) 893-0325", address:"414 W Virginia St, Crystal Lake, IL 60014", cuisine:"American / Wine Bar", price:"$$", website:"https://www.thevineandplate.com/"},
+            // Deer Park (1 entries)
+            {id:95, name:"Mother's Apron", city:"Deer Park", phone:"(224) 662-4974", address:"21720 W Long Grove Rd Ste D, Deer Park, IL 60010", cuisine:"Korean BBQ", price:"$$", website:""},
+            // Downers Grove (1 entries)
+            {id:96, name:"Omega Pancake House", city:"Downers Grove", phone:"", address:"Downers Grove, IL 60515", cuisine:"American Breakfast / Diner", price:"$", website:""},
+            // Evanston (11 entries)
+            {id:97, name:"Blind Faith Cafe", city:"Evanston", phone:"(847) 328-6875", address:"525 Dempster St, Evanston, IL 60201", cuisine:"Vegetarian / Cafe", price:"$$", website:"https://www.blindfaithcafe.com/"},
+            {id:98, name:"Campagnola", city:"Evanston", phone:"(847) 475-6100", address:"815 Chicago Ave, Evanston, IL 60202", cuisine:"Italian / Northern Italian", price:"$$$", website:"https://campagnolarestaurant.com/"},
+            {id:99, name:"Kabul House", city:"Evanston", phone:"(847) 475-6161", address:"3321 Noyes St, Evanston, IL 60201", cuisine:"Afghan / Middle Eastern", price:"$$", website:"https://kabulhouse.com/"},
+            {id:100, name:"La Cocinita", city:"Evanston", phone:"(847) 859-6100", address:"1629 Chicago Ave, Evanston, IL 60201", cuisine:"Mexican / Street Food", price:"$", website:"https://www.lacocinita.com/"},
+            {id:101, name:"Lao Sze Chuan", city:"Evanston", phone:"(847) 491-1988", address:"1633 Orrington Ave, Evanston, IL 60201", cuisine:"Sichuan / Chinese", price:"$$", website:"https://www.laoszechuanusa.com/"},
+            {id:102, name:"Lucky Platter", city:"Evanston", phone:"(847) 869-4060", address:"1303 Chicago Ave, Evanston, IL 60201", cuisine:"American Diner / Breakfast", price:"$", website:"https://www.luckyplatter.com/"},
+            {id:103, name:"Papa Bop", city:"Evanston", phone:"(847) 425-0666", address:"1047 Chicago Ave, Evanston, IL 60202", cuisine:"Korean / Fusion", price:"$$", website:"https://www.papabopillinois.com/"},
+            {id:104, name:"Stacked & Folded", city:"Evanston", phone:"(847) 859-2828", address:"1515 Sherman Ave, Evanston, IL 60201", cuisine:"American Fusion / Breakfast & Lunch", price:"$$", website:"https://www.stackedandfolded.com/"},
+            {id:105, name:"Tapas Barcelona", city:"Evanston", phone:"(847) 866-9900", address:"1615 Chicago Ave, Evanston, IL 60201", cuisine:"Spanish / Tapas", price:"$$$", website:"https://tapasbarcelona.com/"},
+            {id:106, name:"The Barn Steakhouse", city:"Evanston", phone:"(847) 868-8041", address:"1301 Oak St, Evanston, IL 60201", cuisine:"Steakhouse / American", price:"$$$$", website:"https://www.thebarnsteakhouse.com/"},
+            {id:107, name:"The Peckish Pig", city:"Evanston", phone:"(847) 859-2144", address:"1910 Dempster St, Evanston, IL 60201", cuisine:"Gastropub / American", price:"$$", website:"https://www.thepeckishpig.com/"},
+            // Hampshire (1 entries)
+            {id:108, name:"Garden Berry", city:"Hampshire", phone:"(224) 218-7073", address:"199 S State St, Hampshire, IL 60140", cuisine:"American Breakfast", price:"$", website:"https://gardenberrycafe.com/"},
+            // Harvard (2 entries)
+            {id:109, name:"Big Foot Inn", city:"Harvard", phone:"(815) 943-4740", address:"11508 US-14, Harvard, IL 60033", cuisine:"American / Bar & Grill", price:"$$", website:"https://www.bigfootinnrestaurant.com/"},
+            {id:110, name:"Niko's Red Mill Tavern", city:"Woodstock", phone:"(815) 943-8800", address:"1040 Lake Ave, Woodstock, IL 60098", cuisine:"American / Tavern / Live Music", price:"$$", website:"https://redmilltavern.com/"},
+            // Hebron (1 entries)
+            {id:111, name:"Crandalls in Hebron", city:"Hebron", phone:"(815) 648-2609", address:"10441 IL Rte 47, Hebron, IL 60034", cuisine:"American / Diner", price:"$", website:"https://www.crandallschicken.com/"},
+            // Highland Park (3 entries)
+            {id:112, name:"Backyard Grill", city:"Highland Park", phone:"(847) 681-8400", address:"1880 1st St, Highland Park, IL 60035", cuisine:"American / Grill", price:"$$", website:"https://www.eatbackyardgrill.com/"},
+            {id:113, name:"Bluegrass Restaurant", city:"Highland Park", phone:"(847) 831-0595", address:"1636 Old Deerfield Rd, Highland Park, IL 60035", cuisine:"Southern / American / BBQ", price:"$$", website:"https://www.bluegrasshp.com/"},
+            {id:114, name:"The Mixto Cuisine", city:"Highland Park", phone:"(847) 926-7139", address:"496 Old Elm Rd, Highland Park, IL 60035", cuisine:"Latin American / Mexican Fusion", price:"$$", website:"https://themixtocuisinerestaurant.com/"},
+            // Highwood (2 entries)
+            {id:115, name:"Clucker's Charcoal Chicken", city:"Highwood", phone:"(847) 432-2582", address:"405 Sheridan Rd, Highwood, IL 60040", cuisine:"Peruvian / Rotisserie Chicken", price:"$$", website:"https://cluckerscharcoalchicken.com/"},
+            {id:116, name:"Da Local Boy", city:"Highwood", phone:"(847) 748-8715", address:"320 Green Bay Rd, Highwood, IL 60040", cuisine:"Hawaiian / Asian Fusion", price:"$$", website:"https://dalocalboy.toast.site/"},
+            // Johnsburg (1 entries)
+            {id:117, name:"Broken Oar Marina and Restaurant", city:"Johnsburg", phone:"(847) 639-9468", address:"2500 N Johnsburg Rd, Johnsburg, IL 60051", cuisine:"American / Seafood / Lakeside", price:"$$", website:"https://brokenoarmarina.com/"},
+            // Lake Barrington (1 entries)
+            {id:118, name:"Zaza's Tavola Italiana", city:"Lake Barrington", phone:"(847) 381-1333", address:"5047 Shoreline Rd, Lake Barrington, IL 60010", cuisine:"Italian", price:"$$$", website:"https://zazaslb.com/"},
+            // Lake Bluff (1 entries)
+            {id:119, name:"Donati's Pizza Company", city:"Lake Bluff", phone:"(847) 735-8900", address:"205 S Waukegan Rd, Lake Bluff, IL 60044", cuisine:"Pizza / Italian / Tavern Style", price:"$", website:"https://donatispizza.com/"},
+            // Lake Forest (2 entries)
+            {id:120, name:"Everett Farms", city:"Lake Forest", phone:"(847) 604-3795", address:"840 S Waukegan Rd, Lake Forest, IL 60045", cuisine:"American / Farm-to-Table", price:"$$$", website:"https://everettfarm.com/"},
+            {id:121, name:"Oaken Bistro + Bar", city:"Lake Forest", phone:"(847) 234-5100", address:"670 N Western Ave, Lake Forest, IL 60045", cuisine:"Contemporary American", price:"$$$", website:"https://www.oakenbistro.com/"},
+            // Lake in the Hills (5 entries)
+            {id:122, name:"Bistro Wasabi", city:"Lake in the Hills", phone:"(847) 515-2700", address:"4590 W Algonquin Rd, Lake in the Hills, IL 60156", cuisine:"Japanese / Sushi / Asian Fusion", price:"$$", website:"https://thebistrowasabi.com/"},
+            {id:123, name:"Daily Projects", city:"Lake in the Hills", phone:"", address:"Lake in the Hills, IL 60156", cuisine:"Cafe / Light Fare", price:"$", website:"https://www.dailyprojects.co/"},
+            {id:124, name:"El Cochino", city:"Lake in the Hills", phone:"(224) 858-7000", address:"4580 W Algonquin Rd, Lake in the Hills, IL 60156", cuisine:"Mexican / Street Food", price:"$", website:"https://elcochinotacos.com/"},
+            {id:125, name:"Elle's Deli & Bagels", city:"Lake in the Hills", phone:"(224) 858-4336", address:"9471 Ackman Rd, Lake in the Hills, IL 60156", cuisine:"Deli / Bagels / Breakfast", price:"$", website:""},
+            {id:126, name:"The Annex Restaurant & Lounge", city:"Lake in the Hills", phone:"(224) 333-0035", address:"2104 W Algonquin Rd, Lake in the Hills, IL 60156", cuisine:"American / Lounge", price:"$$", website:""},
+            // Lake Zurich (2 entries)
+            {id:127, name:"Polka Dot Restaurant", city:"Lake Zurich", phone:"(847) 348-8768", address:"83 S Rand Rd, Lake Zurich, IL 60047", cuisine:"Polish", price:"$$", website:""},
+            {id:128, name:"Tacos El Norte", city:"Lake Zurich", phone:"(847) 726-9114", address:"213 S Rand Rd, Lake Zurich, IL 60047", cuisine:"Mexican", price:"$", website:""},
+            // Lakemoor (2 entries)
+            {id:129, name:"Grandma's Wine Bar and Deli", city:"Lakemoor", phone:"(815) 900-1197", address:"28924 W IL Route 120, Lakemoor, IL 60051", cuisine:"American / Deli / Wine Bar", price:"$$", website:""},
+            {id:130, name:"Lakemoor Diner", city:"Lakemoor", phone:"(815) 679-6116", address:"220 Rand Rd, Lakemoor, IL 60051", cuisine:"American Diner", price:"$", website:""},
+            // Long Grove (1 entries)
+            {id:131, name:"Enzo & Lucia Ristorante Italiano", city:"Long Grove", phone:"(847) 478-8825", address:"343 Old McHenry Rd, Long Grove, IL 60047", cuisine:"Italian", price:"$$$", website:""},
+            // Marengo (2 entries)
+            {id:132, name:"Abodonza / Abbondanza Cucina", city:"Marengo", phone:"(815) 596-1056", address:"228 S State St, Marengo, IL 60152", cuisine:"Italian", price:"$$", website:"https://abbondanzacucina.com/"},
+            {id:133, name:"Cafe 20", city:"Marengo", phone:"(815) 568-5653", address:"756 E Grant Hwy, Marengo, IL 60152", cuisine:"Cafe / American", price:"$", website:"https://www.cafe20marengo.com/"},
+            // McHenry (28 entries)
+            {id:134, name:"After the Fox", city:"McHenry", phone:"(815) 344-3760", address:"123 S Main St, McHenry, IL 60050", cuisine:"American / Modern Tavern", price:"$$", website:"https://afterthefoxmchenry.com/"},
+            {id:135, name:"Bimbo's Italian Restaurant", city:"McHenry", phone:"(815) 385-1444", address:"1318 N Riverside Dr, McHenry, IL 60050", cuisine:"Italian / Pizza", price:"$$", website:"https://bimbositalian.com/"},
+            {id:136, name:"Brunch Cafe-McHenry", city:"McHenry", phone:"(815) 759-8888", address:"4000 W Elm St, McHenry, IL 60050", cuisine:"American Breakfast / Brunch", price:"$$", website:""},
+            {id:137, name:"Buddyz Pizza", city:"McHenry", phone:"(815) 363-1010", address:"1138 N Green St, McHenry, IL 60050", cuisine:"Pizza / Italian", price:"$", website:"https://www.buddyzwindycitypizza.com/"},
+            {id:138, name:"Catch 22 Tap and Grill", city:"McHenry", phone:"(779) 704-5973", address:"4000 N Johnsburg Rd, McHenry, IL 60051", cuisine:"American / Seafood", price:"$$", website:""},
+            {id:139, name:"Courthouse Prime", city:"McHenry", phone:"(815) 322-2658", address:"1401 N Riverside Dr, McHenry, IL 60050", cuisine:"Steakhouse / American", price:"$$$", website:"https://www.thecourthousemchenry.com/"},
+            {id:140, name:"El Norteno", city:"McHenry", phone:"(815) 759-9227", address:"4318 W Elm St, McHenry, IL 60050", cuisine:"Mexican / Taqueria", price:"$", website:"https://www.tacosnorte.com/"},
+            {id:141, name:"Fratellos Hot Dogs", city:"McHenry", phone:"(815) 344-2692", address:"McHenry / Lakemoor area, IL", cuisine:"Chicago Hot Dogs / American", price:"$", website:"https://fratelloshotdogs.com/"},
+            {id:142, name:"Green Peapod Thai Restaurant", city:"McHenry", phone:"(815) 578-9999", address:"4300 W Elm St, McHenry, IL 60050", cuisine:"Thai / Asian", price:"$$", website:""},
+            {id:143, name:"Green Street Cafe", city:"McHenry", phone:"(815) 344-5200", address:"1219 N Green St, McHenry, IL 60050", cuisine:"American / Cafe", price:"$", website:"https://www.greenstreetcafe.biz/"},
+            {id:144, name:"Hidden Pearl", city:"McHenry", phone:"(815) 388-0008", address:"1250 N Green St, McHenry, IL 60050", cuisine:"Coffee / Cafe", price:"$", website:""},
+            {id:145, name:"J V Seafood & Sushi", city:"McHenry", phone:"(224) 225-6056", address:"Fox Lake / McHenry area, IL", cuisine:"Japanese / Sushi / Seafood", price:"$$", website:"https://www.jvseafoodsushi.com/"},
+            {id:146, name:"Kief's Reef", city:"McHenry", phone:"(815) 455-1444", address:"3505 S Wright Rd, McHenry, IL 60050", cuisine:"Seafood / American", price:"$$", website:"https://www.kiefsreef.net/"},
+            {id:147, name:"Kim & Patty's Cafe", city:"McHenry", phone:"(815) 344-5262", address:"731 Ridgeview Dr, McHenry, IL 60050", cuisine:"American Cafe / Breakfast", price:"$", website:"https://kimandpattyscafe.com/"},
+            {id:148, name:"Little Chef Restaurant", city:"McHenry", phone:"(815) 385-9752", address:"1332 N Riverside Dr, McHenry, IL 60050", cuisine:"American Diner / Breakfast", price:"$", website:""},
+            {id:149, name:"Meat & Potato Eatery", city:"McHenry", phone:"(815) 344-1303", address:"400 State Route 31, McHenry, IL 60050", cuisine:"American / Comfort Food / Sandwiches", price:"$$", website:""},
+            {id:150, name:"Plum Garden", city:"McHenry", phone:"(815) 385-8888", address:"4302 W Elm St, McHenry, IL 60050", cuisine:"Chinese / Asian Fusion", price:"$$", website:""},
+            {id:151, name:"Riverside Bake Shop", city:"McHenry", phone:"(815) 385-0044", address:"1309 N Riverside Dr, McHenry, IL 60050", cuisine:"Bakery / Cafe", price:"$", website:"https://www.riversidebakeshop.com/"},
+            {id:152, name:"Snuggery River Roadhouse", city:"McHenry", phone:"(815) 578-9600", address:"801 N River Rd, McHenry, IL 60051", cuisine:"American / Pub / Pizza / Chicken", price:"$$", website:"https://www.snuggerymchenry.com/"},
+            {id:153, name:"Stella's Place", city:"McHenry", phone:"(815) 587-0227", address:"1720 Richmond Rd, McHenry, IL 60051", cuisine:"American / Diner", price:"$", website:"https://www.playstellas.com/"},
+            {id:154, name:"The Bandits' Smoke Shack", city:"McHenry", phone:"(847) 973-1000", address:"Ingleside / McHenry area, IL", cuisine:"BBQ / Smokehouse", price:"$$", website:""},
+            {id:155, name:"The Patroons Mexican Restaurant", city:"McHenry", phone:"(815) 322-2426", address:"4005 W Kane Ave, McHenry, IL 60050", cuisine:"Mexican", price:"$", website:"https://www.thepatroonsmexicanrestaurantil.com/"},
+            {id:156, name:"The Village Squire of McHenry", city:"McHenry", phone:"(815) 385-0900", address:"3203 W Elm St, McHenry, IL 60050", cuisine:"American / Pizza / Tavern", price:"$$", website:"http://www.thevillagesquire.com/mchenry.html"},
+            {id:157, name:"The Vixen", city:"McHenry", phone:"(815) 271-5010", address:"1208 N Green St, McHenry, IL 60050", cuisine:"American / Modern", price:"$$", website:"https://vixenmchenry.com/"},
+            {id:158, name:"To Steki", city:"McHenry", phone:"(815) 679-6990", address:"3918 Main St, McHenry, IL 60050", cuisine:"Greek / Mediterranean", price:"$$", website:""},
+            {id:159, name:"UpRooted Restaurant and Bar", city:"McHenry", phone:"(815) 679-6996", address:"2816 IL-120, McHenry, IL 60051", cuisine:"American / Steakhouse", price:"$$", website:"https://www.uprooted-mchenry.com/"},
+            {id:160, name:"Whiskey Diablo", city:"McHenry", phone:"(815) 385-1000", address:"1512 N Green St, McHenry, IL 60050", cuisine:"American / Bar & Grill / Comfort Food", price:"$$", website:""},
+            {id:161, name:"Windhill Pancake Parlor", city:"McHenry", phone:"(815) 385-2300", address:"3306 W Elm St, McHenry, IL 60050", cuisine:"American Breakfast / Pancakes", price:"$", website:""},
+            // Naperville (12 entries)
+            {id:162, name:"Allegory", city:"Naperville", phone:"(630) 536-8862", address:"224 S Main St, Naperville, IL 60540", cuisine:"American / Farm-to-Table", price:"$$$", website:"https://allegorynaperville.com/"},
+            {id:163, name:"Angeli’s Restaurant & Catering", city:"Naperville", phone:"(630) 355-0210", address:"1478 E Chicago Ave, Naperville, IL 60540", cuisine:"Italian", price:"$$", website:"https://www.angeliscatering.com/"},
+            {id:164, name:"Bangkok Village", city:"Naperville", phone:"(630) 369-9756", address:"22 E Chicago Ave, Naperville, IL 60540", cuisine:"Thai", price:"$$", website:"http://www.thebangkokvillage.com/"},
+            {id:165, name:"Billy Bricks Wood Fired Pizza", city:"Naperville", phone:"(630) 799-6860", address:"1763 Freedom Dr, Naperville, IL 60563", cuisine:"Pizza / Wood-Fired", price:"$$", website:"https://www.billybrickshq.com/"},
+            {id:166, name:"Blackberry Market", city:"Naperville", phone:"(630) 579-2273", address:"192 W Gartner Rd, Naperville, IL 60540", cuisine:"Cafe / Bakery / Grab-and-Go", price:"$", website:"https://www.blackberry.cafe/"},
+            {id:167, name:"Bollywood Bistro", city:"Naperville", phone:"(630) 444-7078", address:"1413 S Plainfield-Naperville Rd, Naperville, IL 60564", cuisine:"Indian", price:"$$", website:"https://www.bollywoodbistrochicago.com/"},
+            {id:168, name:"CityGate Grille", city:"Naperville", phone:"(630) 718-9400", address:"2020 Calamos Ct, Naperville, IL 60563", cuisine:"Steakhouse / American / Independent", price:"$$$", website:"https://www.citygategrille.com/"},
+            {id:169, name:"Everdine's Grilled Cheese Company", city:"Naperville", phone:"(630) 544-6626", address:"24 W Jefferson Ave, Naperville, IL 60540", cuisine:"Grilled Cheese / Cafe", price:"$", website:"https://www.everdines.com/"},
+            {id:170, name:"Meson Sabika", city:"Naperville", phone:"(630) 983-3000", address:"1025 Aurora Ave, Naperville, IL 60540", cuisine:"Spanish / Tapas / Local Icon", price:"$$", website:"https://www.mesonsabika.com/"},
+            {id:171, name:"Traverso’s Restaurant", city:"Naperville", phone:"(630) 355-5533", address:"1755 S. Naperville Rd, Naperville, IL 60565", cuisine:"Italian / Family-Owned", price:"$$", website:"https://traversosrestaurant.com/"},
+            {id:172, name:"VAI’s Naperville", city:"Naperville", phone:"(630) 579-9999", address:"120 Water St, Naperville, IL 60540", cuisine:"Italian / Modern", price:"$$$", website:"https://vaisnaperville.com/"},
+            {id:173, name:"Vasili's", city:"Naperville", phone:"(630) 328-0431", address:"1163 E Ogden Ave, Naperville, IL 60563", cuisine:"Greek / Mediterranean / Family-Owned", price:"$$", website:"https://www.vasilismediterranean.com/"},
+            // Northbrook (1 entries)
+            {id:174, name:"North Shore Bistro", city:"Northbrook", phone:"(847) 498-0001", address:"250 Skokie Blvd, Northbrook, IL 60062", cuisine:"Italian / Northern Italian", price:"$$$", website:""},
+            // Oak Brook (2 entries)
+            {id:175, name:"Labriola Ristorante", city:"Oak Brook", phone:"", address:"Oak Brook, IL 60523 (Oakbrook Center area)", cuisine:"Italian / Chicago-Style", price:"$$", website:"https://www.labriolaoakbrook.com/"},
+            {id:176, name:"Violi Oakbrook", city:"Oak Brook", phone:"(630) 592-2104", address:"260 Oakbrook Center, Oak Brook, IL 60523", cuisine:"Greek / Mediterranean", price:"$$$", website:"https://www.violioakbrook.com/"},
+            // Oakbrook Terrace (3 entries)
+            {id:177, name:"Driftwood Grille", city:"Oakbrook Terrace", phone:"(815) 374-3893", address:"17W648 22nd St, Oakbrook Terrace, IL 60181", cuisine:"American / Grill / Local", price:"$$", website:"https://driftwoodgrille.com/"},
+            {id:178, name:"Frankie's Deli", city:"Oakbrook Terrace", phone:"(630) 627-7977", address:"17W626 Butterfield Rd, Oakbrook Terrace, IL 60181", cuisine:"Italian Deli / Sandwiches", price:"$", website:""},
+            {id:179, name:"SGD Dubu So Gong Dong Tofu & BBQ", city:"Oakbrook Terrace", phone:"(630) 568-3678", address:"18W066 22nd St, Oakbrook Terrace, IL 60181", cuisine:"Korean / Tofu & BBQ", price:"$$", website:""},
+            // Richmond (2 entries)
+            {id:180, name:"Brat House", city:"Richmond", phone:"(815) 862-1762", address:"10310 N Main St, Richmond, IL 60071", cuisine:"German / American", price:"$$", website:"https://www.meetatthebrathaus.com/"},
+            {id:181, name:"Paisano's", city:"Richmond", phone:"(815) 678-4500", address:"5614 Broadway St, Richmond, IL 60071", cuisine:"Italian", price:"$$", website:"https://www.paisanosonbroadway.com/"},
+            // Schaumburg (18 entries)
+            {id:182, name:"Bacowka Polish Restaurant", city:"Schaumburg", phone:"(630) 283-0023", address:"1120 S Roselle Rd, Schaumburg, IL 60193", cuisine:"Polish / Eastern European", price:"$$", website:"https://bacowka.us/"},
+            {id:183, name:"Bella Napoli", city:"Schaumburg", phone:"(847) 519-7555", address:"1540 N Roselle Rd, Schaumburg, IL 60195", cuisine:"Italian / Wood-Fired Pizza", price:"$$", website:"https://www.bellawoodfired.com/"},
+            {id:184, name:"Chicago Prime Italian", city:"Schaumburg", phone:"(847) 240-1414", address:"700 N Meacham Rd, Schaumburg, IL 60173", cuisine:"Italian / Steakhouse / Seafood", price:"$$$", website:"https://chicagoprimeitalian.com/"},
+            {id:185, name:"El Mero Mero", city:"Schaumburg", phone:"(847) 278-7063", address:"34 W Schaumburg Rd, Schaumburg, IL 60194", cuisine:"Mexican / Taqueria", price:"$", website:"https://elmeromerocantina.com/"},
+            {id:186, name:"Finuccio and Sons Italian Deli & Cafe", city:"Schaumburg", phone:"(847) 610-6770", address:"1612 E Algonquin Rd, Schaumburg, IL 60173", cuisine:"Italian Deli / Cafe", price:"$", website:""},
+            {id:187, name:"House of Pho", city:"Schaumburg", phone:"", address:"Schaumburg, IL 60194", cuisine:"Vietnamese / Pho", price:"$$", website:""},
+            {id:188, name:"Jojo's Diner", city:"Schaumburg", phone:"(847) 885-8786", address:"1935 W Golf Road, Schaumburg, IL 60194", cuisine:"American / Diner / Comfort Food", price:"$$", website:"https://jojos-diner.com/"},
+            {id:189, name:"Koreana", city:"Schaumburg", phone:"(847) 882-3690", address:"1123 N Salem Dr, Schaumburg, IL 60194", cuisine:"Korean BBQ / Asian", price:"$$", website:""},
+            {id:190, name:"Lao Hu Tong", city:"Schaumburg", phone:"(630) 635-2366", address:"24 W Golf Rd, Schaumburg, IL 60195", cuisine:"Modern Asian / Chinese / Sichuan", price:"$$", website:"https://www.laohutongschaumburg.com/"},
+            {id:191, name:"Little Greek Fresh Grill", city:"Schaumburg", phone:"(224) 653-9729", address:"130 E Golf Rd, Schaumburg, IL 60173", cuisine:"Greek / Mediterranean", price:"$", website:"https://schaumburg.littlegreekfreshgrill.com/"},
+            {id:192, name:"Moretti's Ristorante and Pizzeria", city:"Schaumburg", phone:"(847) 397-4200", address:"1893 Walden Office Sq, Schaumburg, IL 60173", cuisine:"Italian / Pizza / Tavern Style", price:"$$", website:"https://www.morettisrestaurants.com/schaumburg"},
+            {id:193, name:"Mugs Pizza & Ribs", city:"Schaumburg", phone:"(847) 884-6847", address:"24 W Schaumburg Rd, Schaumburg, IL 60194", cuisine:"Pizza / Ribs / American", price:"$$", website:"https://mugspizzaandribs.com/schaumburg/"},
+            {id:194, name:"Napoli Per Tutti", city:"Schaumburg", phone:"(224) 653-9464", address:"181 N Barrington Rd, Schaumburg, IL 60194", cuisine:"Italian / Wood-Fired Pizza", price:"$$", website:"https://nptpizzeria.com/"},
+            {id:195, name:"Old Town Pizza Co.", city:"Schaumburg", phone:"(847) 781-0820", address:"906 Bode Rd, Schaumburg, IL 60194", cuisine:"Pizza / Italian", price:"$", website:"https://www.oldtownpizzaschaumburg.com/"},
+            {id:196, name:"Pilot Pete's", city:"Schaumburg", phone:"(847) 891-5100", address:"905 W Irving Park Rd, Schaumburg, IL 60193", cuisine:"American / International Pub Fare", price:"$$", website:"https://www.pilot-petes.com/"},
+            {id:197, name:"Pita House Restaurant", city:"Schaumburg", phone:"(847) 352-4750", address:"300 W Higgins Rd, Schaumburg, IL 60195", cuisine:"Mediterranean / Middle Eastern", price:"$$", website:"https://www.pitahouse.com/"},
+            {id:198, name:"Village Tavern & Grill", city:"Schaumburg", phone:"(847) 891-8866", address:"901 W Wise Rd, Schaumburg, IL 60193", cuisine:"American / Bar & Grill / Comfort Food", price:"$$", website:"https://www.village-tavern-grill.com/"},
+            {id:199, name:"Westwood Tavern", city:"Schaumburg", phone:"(847) 969-9500", address:"1385 N Meacham Rd, Schaumburg, IL 60173", cuisine:"Contemporary American / Gastro Pub", price:"$$", website:"https://westwoodtavern.com/"},
+            // South Barrington (1 entries)
+            {id:200, name:"The Lucky Monk", city:"South Barrington", phone:"(847) 898-0500", address:"105 Hollywood Blvd, South Barrington, IL 60010", cuisine:"American Pub / Burgers / Pizza", price:"$$", website:""},
+            // Wilmette (4 entries)
+            {id:201, name:"Convito Cafe & Market", city:"Wilmette", phone:"(847) 251-3654", address:"111 Green Bay Rd, Wilmette, IL 60091", cuisine:"Italian / French", price:"$$", website:"https://www.convitocafeandmarket.com/"},
+            {id:202, name:"Irving's for Red Hot Lovers", city:"Wilmette", phone:"(847) 251-5555", address:"3207 Lake Ave, Wilmette, IL 60091", cuisine:"Chicago Hot Dogs / American", price:"$", website:""},
+            {id:203, name:"Ni's Kitchen", city:"Wilmette", phone:"(847) 728-0867", address:"1151 Green Bay Rd, Wilmette, IL 60091", cuisine:"Chinese / Asian Fusion", price:"$$", website:"https://www.niskitchen.net/"},
+            {id:204, name:"Walker Bros. Original Pancake House", city:"Wilmette", phone:"(847) 251-6000", address:"153 Green Bay Rd, Wilmette, IL 60091", cuisine:"American Breakfast / Pancakes", price:"$$", website:""},
+            // Winnetka (8 entries)
+            {id:205, name:"501 Local", city:"Winnetka", phone:"(224) 255-6480", address:"501 Chestnut St, Winnetka, IL 60093", cuisine:"Contemporary American / Bistro", price:"$$", website:"https://www.501local.com/"},
+            {id:206, name:"Aboyer", city:"Winnetka", phone:"(847) 441-3100", address:"64 Green Bay Rd, Winnetka, IL 60093", cuisine:"French-American Bistro", price:"$$$", website:"https://aboyer.gotoeat.net/"},
+            {id:207, name:"Fred's Garage", city:"Winnetka", phone:"(847) 496-3733", address:"574 Green Bay Rd, Winnetka, IL 60093", cuisine:"American / Modern Tavern", price:"$$$", website:"https://fredswinnetka.com/"},
+            {id:208, name:"Little Honeycomb", city:"Winnetka", phone:"(847) 386-6218", address:"540 Lincoln Ave, Winnetka, IL 60093", cuisine:"American / Cozy Cafe", price:"$$", website:"https://www.littlehoneycombwinnetka.com/"},
+            {id:209, name:"Marco Roma", city:"Winnetka", phone:"(847) 501-3333", address:"14 Green Bay Rd, Winnetka, IL 60093", cuisine:"Italian / Pizza", price:"$$", website:"https://marcoromapizza.com/"},
+            {id:210, name:"Mino's Italian", city:"Winnetka", phone:"(847) 386-6053", address:"985 Green Bay Rd, Winnetka, IL 60093", cuisine:"Upscale Italian", price:"$$$", website:"https://www.minositalian.com/"},
+            {id:211, name:"Pomeroy", city:"Winnetka", phone:"(847) 999-3090", address:"844 Spruce St, Winnetka, IL 60093", cuisine:"Contemporary American", price:"$$$", website:"https://pomeroywinnetka.com/"},
+            {id:212, name:"Spirit Elephant", city:"Winnetka", phone:"(847) 348-9000", address:"924 Green Bay Rd, Winnetka, IL 60093", cuisine:"Plant-Based / Vegan / California", price:"$$", website:"https://www.spiritelephantrestaurant.com/"},
+            // Woodstock (14 entries)
+            {id:213, name:"Breaking Bread Catering & Deli", city:"Woodstock", phone:"", address:"Woodstock, IL 60098", cuisine:"Deli / Cafe", price:"$", website:"https://breakingbreadrestaurants.com/"},
+            {id:214, name:"Brewhaus 31", city:"Woodstock", phone:"(847) 658-5200", address:"1320 S Main St, Woodstock, IL 60098", cuisine:"American / Brewpub / Comfort", price:"$$", website:"https://brewhaus31.com/"},
+            {id:215, name:"Cesaroni's Cafe & Deli", city:"Woodstock", phone:"(815) 308-5844", address:"236 Main St, Woodstock, IL 60098", cuisine:"Italian Deli / Cafe", price:"$", website:"https://cesaronis.com/"},
+            {id:216, name:"Chop Suey Hut", city:"Woodstock", phone:"(815) 338-2112", address:"218 N Throop St, Woodstock, IL 60098", cuisine:"Chinese / American Chinese", price:"$$", website:"https://www.chopsueyhut.com/"},
+            {id:217, name:"D.C. Cobb's", city:"Woodstock", phone:"(815) 345-2676", address:"101 S Benton St, Woodstock, IL 60098", cuisine:"American / Burgers / Pub Fare", price:"$$", website:"https://www.dccobbs.net/"},
+            {id:218, name:"El Niagra", city:"Woodstock", phone:"(815) 338-9881", address:"118 1st St, Woodstock, IL 60098", cuisine:"Mexican", price:"$", website:""},
+            {id:219, name:"Isabel's Family Restaurant", city:"Woodstock", phone:"(815) 337-8230", address:"1110 N Seminary Ave, Woodstock, IL 60098", cuisine:"American / Family Diner", price:"$", website:"https://isabelswoodstock.com/"},
+            {id:220, name:"Liquid Blues", city:"Woodstock", phone:"(815) 337-7254", address:"126 N Benton St, Woodstock, IL 60098", cuisine:"American / Blues Bar Fare", price:"$$", website:"https://www.liquidbluesbar.com/"},
+            {id:221, name:"Napoli Pizza Place Woodstock", city:"Woodstock", phone:"(815) 338-2430", address:"135 Washington St, Woodstock, IL 60098", cuisine:"Pizza / Italian", price:"$", website:"https://napolispizzaplace.com/"},
+            {id:222, name:"Oliver's Bar & Grill", city:"Woodstock", phone:"(815) 527-5222", address:"228 Main St, Woodstock, IL 60098", cuisine:"American / Bar & Grill", price:"$$", website:"https://www.oliversbargrill.com/"},
+            {id:223, name:"Sofie's Whiskey & Wine", city:"Woodstock", phone:"(815) 338-7777", address:"100 S Benton St, Woodstock, IL 60098", cuisine:"Contemporary American / Wine Bar", price:"$$$", website:""},
+            {id:224, name:"Squire On The Square", city:"Woodstock", phone:"(779) 247-2089", address:"101 S Benton St, Woodstock, IL 60098", cuisine:"American / Gastropub", price:"$$", website:""},
+            {id:225, name:"Three Brothers Family Restaurant", city:"Woodstock", phone:"(815) 338-5606", address:"1220 S Eastwood Dr, Woodstock, IL 60098", cuisine:"American / Greek / Family", price:"$$", website:"https://3brothersrestaurant.net/"},
+            {id:226, name:"Your Sister's Tomato", city:"Woodstock", phone:"(815) 482-8092", address:"110 Irving Ave, Woodstock, IL 60098", cuisine:"Wood-Fired Pizza / Italian", price:"$$", website:""},
+            // Libertyville
+            {id:227, name:"Bo-Bo's Gyros", city:"Vernon Hills", phone:"(847) 680-8900", address:"280 Hawthorn Village Commons, Vernon Hills, IL 60061", cuisine:"Greek / American", price:"$$", website:"https://bobosgyros.com/"},
+            {id:228, name:"Lamoon Thai Restaurant", city:"Mundelein", phone:"(847) 393-7152", address:"1136 W Maple Ave, Mundelein, IL 60060", cuisine:"Thai", price:"$$", website:"https://lamoonthai.com/"},
+            {id:229, name:"The Green Room", city:"Libertyville", phone:"(847) 362-2292", address:"624 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"Eclectic / Contemporary", price:"$$", website:"https://thegreenroomlibertyville.com/"},
+            {id:230, name:"Lauretta's Italian Bake Shop & Cafe", city:"Grayslake", phone:"(847) 566-0883", address:"33157 N US Hwy 45, Grayslake, IL 60030", cuisine:"Italian / Bakery", price:"$$", website:"https://laurettasbakeshop.info/"},
+            {id:231, name:"The Fogcutter", city:"Lake Villa", phone:"(847) 356-3555", address:"36021 N US Hwy 45, Lake Villa, IL 60046", cuisine:"American / Tavern", price:"$$", website:"https://www.thefogcutter.net/"},
+            {id:232, name:"Galati's Italian Restaurant & Pizzeria", city:"Lake Villa", phone:"(847) 356-6800", address:"142 Cedar Ave, Lake Villa, IL 60046", cuisine:"Italian / Pizza", price:"$$", website:"https://galatis.net/"},
+            {id:233, name:"Bill's Pizza & Pub", city:"Mundelein", phone:"(847) 566-6508", address:"624 S Lake St, Mundelein, IL 60060", cuisine:"Pizza / American / Pub", price:"$$", website:"https://billspizzapub.com/"},
+            {id:234, name:"Royal Thai", city:"Gurnee", phone:"(847) 244-2409", address:"5324 Grand Ave, Gurnee, IL 60031", cuisine:"Thai", price:"$$", website:"http://royalthairestaurant.net/"},
+            {id:235, name:"The Vine Martini & Wine Bar", city:"Grayslake", phone:"(847) 543-0900", address:"101 Center St, Grayslake, IL 60030", cuisine:"American / Wine Bar", price:"$$", website:"https://www.thevineofgrayslake.com/"},
+            {id:236, name:"129 Center Cut", city:"Grayslake", phone:"(847) 986-6872", address:"129 Center St, Grayslake, IL 60030", cuisine:"Steakhouse", price:"$$$", website:"https://www.129-centercut.com/"},
+            {id:237, name:"Emil's Tavern on Center", city:"Grayslake", phone:"(847) 543-8879", address:"161 Center St, Grayslake, IL 60030", cuisine:"American / Pub", price:"$$", website:"https://emilsofgrayslake.com/"},
+            {id:238, name:"Coppolillo's Italian Steakhouse", city:"Libertyville", phone:"(847) 362-8440", address:"119 W Cook Ave, Libertyville, IL 60048", cuisine:"Italian / Steakhouse", price:"$$$", website:"https://coppolillos.com/"},
+            {id:239, name:"Main Street Social", city:"Libertyville", phone:"(847) 549-0700", address:"608 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"Italian", price:"$$$", website:"https://www.mainstreetsoc.com/"},
+            {id:240, name:"Austin's Saloon & Eatery", city:"Libertyville", phone:"(847) 549-1972", address:"481 Peterson Rd, Libertyville, IL 60048", cuisine:"American", price:"$$", website:"https://www.austinssaloon.com/"},
+            {id:241, name:"The Picnic Basket", city:"Libertyville", phone:"(847) 367-8336", address:"501 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"American / Cafe", price:"$$", website:"https://www.picnicbasketfood.com/"},
+            {id:242, name:"Shakou Libertyville", city:"Libertyville", phone:"(224) 433-6675", address:"625 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"Japanese / Asian", price:"$$$", website:"https://www.shakourestaurants.com/"},
+            {id:243, name:"Pizza Italia", city:"Libertyville", phone:"(847) 281-8404", address:"218 S Milwaukee Ave, Libertyville, IL 60048", cuisine:"Italian / Pizza", price:"$$", website:"https://www.pizzaitaliatogo.com/"},
+            {id:244, name:"Tina's Italian Bake Shop", city:"Gurnee", phone:"(847) 244-9001", address:"5101 Washington St Ste 14A, Gurnee, IL 60031", cuisine:"Italian", price:"$$", website:"https://www.tinasitaliancafeandcatering.com/"},
+            {id:245, name:"Fatmans", city:"Gurnee", phone:"(847) 244-8300", address:"36309 N Rte 41, Gurnee, IL 60031", cuisine:"American / BBQ / Pizza", price:"$$", website:"https://fatmansgurnee.com/"},
+            {id:246, name:"Gale Street", city:"Mundelein", phone:"(847) 566-1090", address:"935 N Diamond Lake Rd, Mundelein, IL 60060", cuisine:"American", price:"$$", website:"https://eatgalestreet.com/"},
+            {id:247, name:"Park Street Restaurant", city:"Mundelein", phone:"(847) 949-1900", address:"14 E Park St, Mundelein, IL 60060", cuisine:"Gastropub / Fusion", price:"$$", website:"https://parkstreetrestaurant.com/"},
+            {id:248, name:"Mambo Italiano", city:"Mundelein", phone:"(847) 281-9100", address:"748 S Lake St, Mundelein, IL 60060", cuisine:"Italian", price:"$$", website:"https://themamboitaliano.com/"},
+            {id:249, name:"The Lodge of Antioch", city:"Antioch", phone:"(847) 395-3373", address:"899 Main St, Antioch, IL 60002", cuisine:"American / Pub", price:"$$", website:"https://lodgeofantioch.com/"},
+            {id:250, name:"Station 51 Truck Company Bar & Grill", city:"Antioch", phone:"(224) 493-6111", address:"883 Main St, Antioch, IL 60002", cuisine:"American", price:"$$", website:"https://www.station51truckcompany.com/"},
+            {id:251, name:"Burt's Deli", city:"Libertyville", phone:"(847) 680-3354", address:"1163 S Milwaukee Ave, Libertyville, IL 60048", cuisine:"Deli / American", price:"$$", website:"https://www.burtsdeli.com/"},
+            {id:252, name:"Mickey Finn's Brewery", city:"Libertyville", phone:"(847) 362-6688", address:"345 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"American / Brewpub", price:"$$", website:"https://mickeyfinnsbrewery.com/"},
+            {id:253, name:"The Rivalry Alehouse", city:"Antioch", phone:"(847) 603-1124", address:"945 Main St, Antioch, IL 60002", cuisine:"American / Pub", price:"$$", website:"https://rivalryalehouse.com/"},
+            {id:254, name:"Anam Cara Cafe", city:"Libertyville", phone:"(847) 362-0000", address:"205 W Milwaukee Ave, Libertyville, IL 60048", cuisine:"Cafe / American", price:"$$", website:"https://anamcaracafe.com/"},
+            {id:255, name:"Anastasia's Restaurant and Sports Lounge", city:"Antioch", phone:"(847) 395-3355", address:"1025 Main St, Antioch, IL 60002", cuisine:"American", price:"$$", website:"https://anastasiasrestaurant.com/"},
+            {id:256, name:"Backyard Steak Pit", city:"Gurnee", phone:"(847) 336-0000", address:"5101 Washington St, Gurnee, IL 60031", cuisine:"Steakhouse / American", price:"$$", website:"https://backyardsteakpit.com/"},
+            {id:257, name:"Dangela's Dumplings", city:"Libertyville", phone:"(847) 362-1111", address:"501 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"Asian / Dumplings", price:"$$", website:"https://dangelasdumplings.com/"},
+            {id:258, name:"Dos Amigos", city:"Libertyville", phone:"(847) 362-2222", address:"120 W Cook Ave, Libertyville, IL 60048", cuisine:"Mexican", price:"$$", website:"https://dosamigoslibertyville.com/"},
+            {id:259, name:"Dover Straits Seafood House", city:"Mundelein", phone:"(847) 566-1090", address:"890 N US Hwy 45, Mundelein, IL 60060", cuisine:"Seafood", price:"$$$", website:"https://doverstraits.com/"},
+            {id:260, name:"Egg Harbor Libertyville", city:"Libertyville", phone:"(847) 362-9500", address:"135 N Milwaukee Ave, Libertyville, IL 60048", cuisine:"American / Breakfast", price:"$$", website:"https://eggharborcafe.com/"},
+            {id:261, name:"El Puerto Mexican Restaurant", city:"Fox Lake", phone:"(847) 973-1111", address:"60 E Grand Ave, Fox Lake, IL 60020", cuisine:"Mexican", price:"$$", website:"https://elpuertomexican.com/"}
+                ]
+
+        // Status management (persisted via localStorage)
+        let restaurantStatuses = {}
+        let currentSortColumn = 0
+        let currentSortDirection = 1
+
+        const STATUS = {
+            DEFAULT: 'default',
+            IN_PROGRESS: 'in-progress',
+            COMPLETE: 'complete',
+            BLOCKED: 'blocked'
+        }
+
+        // Load statuses from localStorage
+        function loadStatuses() {
+            const saved = localStorage.getItem('myTechRestaurantsStatus')
+            if (saved) {
+                restaurantStatuses = JSON.parse(saved)
+            } else {
+                restaurantStatuses = {}
+            }
+        }
+
+        // Save statuses to localStorage
+        function saveStatuses() {
+            localStorage.setItem('myTechRestaurantsStatus', JSON.stringify(restaurantStatuses))
+        }
+
+        function getStatus(id) {
+            return restaurantStatuses[id] || STATUS.DEFAULT
+        }
+
+        // Tri-state + Ctrl-block logic
+        function cycleStatus(id, e) {
+            e.stopImmediatePropagation()
+            const current = getStatus(id)
+            let nextStatus
+
+            if (e.ctrlKey || e.metaKey) {
+                // CONTROL + click → immediately BLOCKED
+                nextStatus = STATUS.BLOCKED
+            } else {
+                // Normal tri-state cycle
+                switch (current) {
+                    case STATUS.DEFAULT:
+                        nextStatus = STATUS.IN_PROGRESS
+                        break
+                    case STATUS.IN_PROGRESS:
+                        nextStatus = STATUS.COMPLETE
+                        break
+                    case STATUS.COMPLETE:
+                        nextStatus = STATUS.DEFAULT
+                        break
+                    default:
+                        nextStatus = STATUS.DEFAULT
+                }
+            }
+
+            restaurantStatuses[id] = nextStatus
+            saveStatuses()
+            updateStatusSummary()
+            filterTable()
+        }
+
+        // Get checkbox HTML (custom tri-state visuals)
+        function getCheckboxHTML(id, status) {
+            switch (status) {
+                case STATUS.DEFAULT:
+                    return `<div class="custom-checkbox w-6 h-6 border-2 border-slate-400 rounded-xl flex items-center justify-center hover:border-emerald-500 transition-colors cursor-pointer mx-auto"></div>`
+                case STATUS.IN_PROGRESS:
+                    return `<div class="custom-checkbox w-6 h-6 bg-amber-200 border-2 border-amber-400 rounded-xl flex items-center justify-center mx-auto cursor-pointer"><i class="fa-solid fa-minus text-amber-700 text-sm"></i></div>`
+                case STATUS.COMPLETE:
+                    return `<div class="custom-checkbox w-6 h-6 bg-emerald-500 border-2 border-emerald-600 rounded-xl flex items-center justify-center mx-auto cursor-pointer"><i class="fa-solid fa-check text-white"></i></div>`
+                default:
+                    return `<div class="custom-checkbox w-6 h-6 border-2 border-slate-400 rounded-xl flex items-center justify-center hover:border-emerald-500 transition-colors cursor-pointer mx-auto"></div>`
+            }
+        }
+
+        // NEW: Generate Google Maps driving directions URL from user's current location
+        function getGoogleMapsDirectionsUrl(address) {
+            if (!address) return '#';
+            const encodedDest = encodeURIComponent(address);
+            // This opens Google Maps with driving directions, using the user's current location as origin
+            return `https://www.google.com/maps/dir/?api=1&destination=${encodedDest}&travelmode=driving`;
+        }
+
+        // Core filtering (respects blocked + status filter + search + city + sort)
+        function getFilteredRestaurants() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim()
+            const selectedCity = document.getElementById('city-filter').value
+            const statusFilterVal = document.getElementById('status-filter').value
+
+            let filtered = allRestaurants.filter(r => {
+                const status = getStatus(r.id)
+                if (status === STATUS.BLOCKED) return false
+                if (statusFilterVal && status !== statusFilterVal) return false
+                return true
+            })
+
+            if (searchTerm) {
+                filtered = filtered.filter(r => 
+                    r.name.toLowerCase().includes(searchTerm) ||
+                    r.cuisine.toLowerCase().includes(searchTerm) ||
+                    r.city.toLowerCase().includes(searchTerm) ||
+                    r.address.toLowerCase().includes(searchTerm)
+                )
+            }
+
+            if (selectedCity) {
+                filtered = filtered.filter(r => r.city === selectedCity)
+            }
+
+            return sortRestaurants(filtered, currentSortColumn, currentSortDirection)
+        }
+
+        function filterTable() {
+            const filtered = getFilteredRestaurants()
+            renderTable(filtered)
+        }
+
+        // UPDATED: Render table with Google Maps directions link at the end of each row
+        function renderTable(filteredRestaurants) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+            
+            if (filteredRestaurants.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="px-8 py-16 text-center text-slate-400 text-lg">No matching restaurants found.</td></tr>`;
+                document.getElementById('result-count-display').textContent = '0 results';
+                return;
+            }
+            
+            filteredRestaurants.forEach(restaurant => {
+                const status = getStatus(restaurant.id);
+                const rowHighlight = status === STATUS.IN_PROGRESS ? 'bg-amber-100' : status === STATUS.COMPLETE ? 'bg-emerald-100' : '';
+                const nameClass = status === STATUS.COMPLETE ? 'line-through opacity-75' : 'font-semibold';
+                const checkboxHTML = getCheckboxHTML(restaurant.id, status);
+                const mapsUrl = getGoogleMapsDirectionsUrl(restaurant.address);
+
+                const rowHTML = `
+                <tr onclick="showDetail(${restaurant.id})" class="restaurant-card hover:bg-emerald-50 cursor-pointer transition-colors ${rowHighlight}">
+                    <td onclick="cycleStatus(${restaurant.id}, event)" class="px-4 py-5">${checkboxHTML}</td>
+                    <td class="px-8 py-5 ${nameClass}">${restaurant.name}</td>
+                    <td class="px-8 py-5">${restaurant.city}</td>
+                    <td class="px-8 py-5 font-mono text-emerald-700">${restaurant.phone}</td>
+                    <td class="px-8 py-5 text-slate-600">${restaurant.address}</td>
+                    <td class="px-8 py-5">${restaurant.cuisine}</td>
+                    <td class="px-8 py-5 text-center font-bold">${restaurant.price}</td>
+                    <td class="px-8 py-5 text-center">
+                        ${restaurant.website ? 
+                            `<a href="${restaurant.website}" target="_blank" onclick="event.stopImmediatePropagation()" class="inline-flex items-center gap-1 text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                Visit <i class="fa-solid fa-external-link-alt text-xs"></i>
+                            </a>` : 
+                            `<span class="text-slate-300 text-xs">—</span>`}
+                    </td>
+                    <td class="px-4 py-5 text-center">
+                        <a href="${mapsUrl}" 
+                        target="_blank" 
+                        onclick="event.stopImmediatePropagation()"
+                        class="inline-flex items-center justify-center w-9 h-9 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 rounded-2xl transition-colors group"
+                        title="Get driving directions from your location">
+                            <i class="fa-solid fa-location-arrow group-hover:rotate-45 transition-transform"></i>
+                        </a>
+                    </td>
+                </tr>`;
+                tbody.innerHTML += rowHTML;
+            });
+            
+            document.getElementById('result-count-display').innerHTML = `<span class="font-semibold">${filteredRestaurants.length}</span> results`;
+        }
+
+        // MAPS header is already in static HTML — no-op kept for compatibility
+        function updateTableHeader() {}
+
+        function sortRestaurants(restaurants, column, direction) {
+            return [...restaurants].sort((a, b) => {
+                let valA, valB
+                
+                switch (column) {
+                    case 0: valA = a.name; valB = b.name; break
+                    case 1: valA = a.city; valB = b.city; break
+                    case 2: valA = a.phone; valB = b.phone; break
+                    case 3: valA = a.address; valB = b.address; break
+                    case 4: valA = a.cuisine; valB = b.cuisine; break
+                    case 5: valA = a.price; valB = b.price; break
+                    default: return 0
+                }
+                
+                if (valA < valB) return -1 * direction
+                if (valA > valB) return 1 * direction
+                return 0
+            })
+        }
+
+        function sortTable(column) {
+            if (currentSortColumn === column) {
+                currentSortDirection *= -1
+            } else {
+                currentSortColumn = column
+                currentSortDirection = 1
+            }
+            filterTable()
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = ''
+            document.getElementById('city-filter').value = ''
+            document.getElementById('status-filter').value = ''
+            currentSortColumn = 0
+            currentSortDirection = 1
+            filterTable()
+        }
+
+        // ============ IndexedDB: per-restaurant extra details ============
+        const DETAILS_DB = 'mytechRestaurants', DETAILS_STORE = 'details';
+        let _idb = null;
+        function openDetailsDB() {
+            return new Promise((res, rej) => {
+                if (_idb) return res(_idb);
+                const r = indexedDB.open(DETAILS_DB, 1);
+                r.onupgradeneeded = e => e.target.result.createObjectStore(DETAILS_STORE, { keyPath: 'id' });
+                r.onsuccess = e => { _idb = e.target.result; res(_idb); };
+                r.onerror = e => rej(e.target.error);
+            });
+        }
+        function idbReq(mode, fn) {
+            return openDetailsDB().then(db => new Promise((res, rej) => {
+                const tx = db.transaction(DETAILS_STORE, mode);
+                const req = fn(tx.objectStore(DETAILS_STORE));
+                req.onsuccess = () => res(req.result);
+                req.onerror = () => rej(req.error);
+            }));
+        }
+        const getDetails = id => idbReq('readonly', s => s.get(id)).then(r => r || { id, links: [] });
+        const saveDetails = d => idbReq('readwrite', s => s.put(d));
+        const getAllDetails = () => idbReq('readonly', s => s.getAll())
+            .then(arr => { const m = {}; (arr || []).forEach(x => m[x.id] = x); return m; });
+
+        // Field schema (renders into grouped sections)
+        const DETAIL_GROUPS = [
+            { g: 'Owner', i: 'fa-user-tie', f: [
+                ['ownerName','Name','text'],['ownerPhone','Phone','tel'],
+                ['ownerEmail','Email','email'],['ownerWebsite','Website','url'],
+                ['ownerSocial','Social Handles','text','@handle, @handle …'],
+                ['ownerNotes','Notes','textarea'] ] },
+            { g: 'General Manager', i: 'fa-user-gear', f: [
+                ['gmName','Name','text'],['gmPhone','Phone','tel'],
+                ['gmEmail','Email','email'],['gmWebsite','Website','url'],
+                ['gmSocial','Social Handles','text'],['gmNotes','Notes','textarea'] ] },
+            { g: 'Manager', i: 'fa-user', f: [
+                ['mgrName','Name','text'],['mgrPhone','Phone','tel'],['mgrEmail','Email','email'] ] },
+            { g: 'Outreach', i: 'fa-bullseye', f: [
+                ['notes','General Notes','textarea'],
+                ['followUp','Follow Up Cadence','select',['','1-4 weeks','1-3 months','3-6 months','1 year','never']],
+                ['startDate','Start Date','date'],['nextFollowUp','Next Follow Up Date','date'],
+                ['priceOverride','Price (override)','text','e.g. $$ or $$$'] ] }
+        ];
+        const FIELD_KEYS = DETAIL_GROUPS.flatMap(g => g.f.map(f => f[0]));
+        const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+        function renderField([k, l, t, extra], v) {
+            v = v == null ? '' : v;
+            if (t === 'textarea') return `<label class="dd-field dd-field--full"><span>${l}</span><textarea data-k="${k}" rows="3">${esc(v)}</textarea></label>`;
+            if (t === 'select') return `<label class="dd-field"><span>${l}</span><select data-k="${k}">${extra.map(o => `<option value="${esc(o)}"${o === v ? ' selected':''}>${o || '— select —'}</option>`).join('')}</select></label>`;
+            const ph = (typeof extra === 'string') ? ` placeholder="${esc(extra)}"` : '';
+            return `<label class="dd-field"><span>${l}</span><input type="${t}" data-k="${k}" value="${esc(v)}"${ph}></label>`;
+        }
+        function renderLinks(links) {
+            const rows = (links || []).map((ln, i) => `
+                <div class="dd-link" data-i="${i}">
+                    <input type="text" data-lk="title" placeholder="Title" value="${esc(ln.title||'')}">
+                    <input type="url"  data-lk="url"   placeholder="https://…" value="${esc(ln.url||'')}">
+                    <button type="button" class="dd-link__rm" onclick="removeDetailLink(${i})" aria-label="Remove"><i class="fa-solid fa-xmark"></i></button>
+                </div>`).join('');
+            return `<div id="dd-links">${rows || '<p class="dd-empty">No links yet.</p>'}</div>
+                    <button type="button" class="dd-add" onclick="addDetailLink()"><i class="fa-solid fa-plus"></i> Add link</button>`;
+        }
+
+        let _currentDetailId = null;
+        let _currentLinks = [];
+
+        async function showDetail(id) {
+            const restaurant = allRestaurants.find(r => r.id === id);
+            if (!restaurant) return;
+            _currentDetailId = id;
+            const status = getStatus(id);
+            const data = await getDetails(id);
+            _currentLinks = Array.isArray(data.links) ? data.links.slice() : [];
+
+            // Outreach section (Notes/Dates/Follow-up) renders FIRST per spec
+            const outreach = DETAIL_GROUPS.find(g => g.g === 'Outreach');
+            const others   = DETAIL_GROUPS.filter(g => g.g !== 'Outreach');
+
+            const outreachSection = `<fieldset class="dd-group">
+                <legend><i class="fa-solid ${outreach.i}"></i> ${outreach.g}</legend>
+                <div class="dd-grid">${outreach.f.map(f => renderField(f, data[f[0]])).join('')}</div>
+            </fieldset>`;
+
+            // Editable basic restaurant info (Name, Phone, Address, Website, Cuisine, Price)
+            const priceOpts = ['$','$$','$$$','$$$$'].map(p =>
+                `<option value="${esc(p)}"${p === restaurant.price ? ' selected' : ''}>${esc(p)}</option>`).join('');
+            const basicSection = `<fieldset class="dd-group">
+                <legend><i class="fa-solid fa-store"></i> Restaurant Info</legend>
+                <div class="dd-grid">
+                    <label class="dd-field"><span>Name</span><input type="text" data-basic="name" value="${esc(restaurant.name)}"></label>
+                    <label class="dd-field"><span>Phone</span><input type="tel" data-basic="phone" value="${esc(restaurant.phone)}"></label>
+                    <label class="dd-field dd-field--full"><span>Address</span><input type="text" data-basic="address" value="${esc(restaurant.address)}"></label>
+                    <label class="dd-field dd-field--full"><span>Website</span><input type="url" data-basic="website" value="${esc(restaurant.website || '')}"></label>
+                    <label class="dd-field"><span>Cuisine / Food Type</span><input type="text" data-basic="cuisine" value="${esc(restaurant.cuisine)}"></label>
+                    <label class="dd-field"><span>Price Range</span><select data-basic="price">${priceOpts}</select></label>
+                </div>
+            </fieldset>`;
+
+            const otherSections = others.map(g => `
+                <fieldset class="dd-group">
+                    <legend><i class="fa-solid ${g.i}"></i> ${g.g}</legend>
+                    <div class="dd-grid">${g.f.map(f => renderField(f, data[f[0]])).join('')}</div>
+                </fieldset>`).join('');
+
+            document.getElementById('modal-content').innerHTML = `
+                <div class="dd-head">
+                    <div>
+                        <h2 class="dd-title">${esc(restaurant.name)}</h2>
+                        <p class="dd-sub">${esc(restaurant.city)}</p>
+                    </div>
+                    <div class="dd-price">
+                        <div class="dd-price__val">${esc(data.priceOverride || restaurant.price)}</div>
+                        <span class="dd-status dd-status--${status}">${status.toUpperCase()}</span>
+                    </div>
+                </div>
+                <form id="dd-form" class="dd-form" autocomplete="off" onsubmit="event.preventDefault();saveDetailForm();">
+                    ${outreachSection}
+                    ${basicSection}
+                    ${otherSections}
+                    <fieldset class="dd-group">
+                        <legend><i class="fa-solid fa-link"></i> Links</legend>
+                        ${renderLinks(_currentLinks)}
+                    </fieldset>
+                    <div id="dd-saved" class="dd-saved" aria-live="polite"></div>
+                </form>`;
+            const m = document.getElementById('detail-modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function addDetailLink() { _currentLinks.push({ title: '', url: '' }); refreshLinks(); }
+        function removeDetailLink(i) {
+            const c = document.querySelectorAll('#dd-links .dd-link');
+            _currentLinks = collectLinks();
+            _currentLinks.splice(i, 1); refreshLinks();
+        }
+        function collectLinks() {
+            return Array.from(document.querySelectorAll('#dd-links .dd-link')).map(el => ({
+                title: el.querySelector('[data-lk="title"]').value.trim(),
+                url:   el.querySelector('[data-lk="url"]').value.trim()
+            })).filter(l => l.title || l.url);
+        }
+        function refreshLinks() {
+            const host = document.querySelector('#dd-form fieldset:last-of-type');
+            host.innerHTML = `<legend><i class="fa-solid fa-link"></i> Links</legend>${renderLinks(_currentLinks)}`;
+        }
+        async function saveDetailForm() {
+            if (_currentDetailId == null) return;
+            const out = { id: _currentDetailId };
+            document.querySelectorAll('#dd-form [data-k]').forEach(el => out[el.dataset.k] = el.value.trim());
+            out.links = collectLinks();
+            await saveDetails(out);
+            // Also persist basic restaurant fields back to allRestaurants (in-memory)
+            const restaurant = allRestaurants.find(r => r.id === _currentDetailId);
+            if (restaurant) {
+                document.querySelectorAll('#dd-form [data-basic]').forEach(el => {
+                    restaurant[el.dataset.basic] = el.value.trim();
+                });
+            }
+            const s = document.getElementById('dd-saved');
+            if (s) { s.textContent = '✓ Saved'; s.classList.add('dd-saved--show'); setTimeout(() => s.classList.remove('dd-saved--show'), 1600); }
+        }
+        async function saveAndCloseDetail() {
+            await saveDetailForm();
+            _currentDetailId = null; _currentLinks = [];
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+        function hideModal() {
+            // No auto-save — user must use "Save & Close" to persist changes
+            _currentDetailId = null; _currentLinks = [];
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+        }
+
+        // BLOCKED PANEL FUNCTIONS
+        function showBlockedPanel() {
+            const blockedList = allRestaurants
+                .filter(r => getStatus(r.id) === STATUS.BLOCKED)
+                .map(r => r.name)
+                .sort()
+                .join('\n')
+            
+            document.getElementById('blocked-textarea').value = blockedList
+            document.getElementById('blocked-modal-count').innerHTML = `
+                <span class="font-semibold">${blockedList ? blockedList.split('\n').length : 0}</span> restaurants blocked
+            `
+            const modal = document.getElementById('blocked-modal')
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function hideBlockedModal() {
+            const modal = document.getElementById('blocked-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        function saveBlockedList() {
+            const lines = document.getElementById('blocked-textarea').value
+                .trim()
+                .split('\n')
+                .map(line => line.trim())
+                .filter(Boolean)
+            
+            const blockedSet = new Set(lines)
+            
+            allRestaurants.forEach(r => {
+                if (blockedSet.has(r.name)) {
+                    restaurantStatuses[r.id] = STATUS.BLOCKED
+                } else if (getStatus(r.id) === STATUS.BLOCKED) {
+                    restaurantStatuses[r.id] = STATUS.DEFAULT
+                }
+            })
+            
+            saveStatuses()
+            updateStatusSummary()
+            filterTable()
+            hideBlockedModal()
+        }
+
+        function clearAllBlocked() {
+            if (!confirm('Clear the entire Blocked list?')) return
+            allRestaurants.forEach(r => {
+                if (getStatus(r.id) === STATUS.BLOCKED) {
+                    restaurantStatuses[r.id] = STATUS.DEFAULT
+                }
+            })
+            saveStatuses()
+            updateStatusSummary()
+            filterTable()
+            hideBlockedModal()
+        }
+
+        function exportBlockedList() {
+            const blockedNames = allRestaurants
+                .filter(r => getStatus(r.id) === STATUS.BLOCKED)
+                .map(r => r.name)
+                .sort()
+                .join('\n')
+            
+            const blob = new Blob([blockedNames], { type: 'text/plain;charset=utf-8;' })
+            const link = document.createElement("a")
+            link.setAttribute("href", URL.createObjectURL(blob))
+            link.setAttribute("download", `myTech_Blocked_Restaurants_${new Date().toISOString().slice(0,10)}.txt`)
+            link.style.visibility = 'hidden'
+            document.body.appendChild(link)
+            link.click()
+            document.body.removeChild(link)
+        }
+
+        function importBlockedList(e) {
+            const file = e.target.files[0]
+            if (!file) return
+            const reader = new FileReader()
+            reader.onload = function(ev) {
+                document.getElementById('blocked-textarea').value = ev.target.result
+            }
+            reader.readAsText(file)
+            e.target.value = ''
+        }
+
+        // Bulk block currently visible (filtered) restaurants – fulfills "Add Current Selection"
+        function bulkBlockVisible() {
+            if (!confirm('Block EVERY currently visible restaurant in the table?\n\nThis is useful for bulk outreach workflow.')) return
+            
+            const visibles = getFilteredRestaurants()
+            visibles.forEach(r => {
+                restaurantStatuses[r.id] = STATUS.BLOCKED
+            })
+            
+            saveStatuses()
+            updateStatusSummary()
+            filterTable()
+            hideBlockedModal()
+        }
+
+        // Status summary badge + counts
+        function updateStatusSummary() {
+            let inProgress = 0
+            let complete = 0
+            let blocked = 0
+            
+            allRestaurants.forEach(r => {
+                const s = getStatus(r.id)
+                if (s === STATUS.IN_PROGRESS) inProgress++
+                else if (s === STATUS.COMPLETE) complete++
+                else if (s === STATUS.BLOCKED) blocked++
+            })
+            
+            // Update blocked button badge
+            const badge = document.getElementById('blocked-count-badge')
+            if (badge) badge.textContent = blocked
+            
+            // Full summary in controls
+            const summaryEl = document.getElementById('status-summary')
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <span class="flex items-center"><span class="inline-block w-3 h-3 bg-amber-300 rounded mr-1"></span> ${inProgress} In Progress</span>
+                    <span class="flex items-center"><span class="inline-block w-3 h-3 bg-emerald-500 rounded mr-1"></span> ${complete} Complete</span>
+                    <span class="flex items-center"><span class="inline-block w-3 h-3 bg-slate-400 rounded mr-1"></span> ${blocked} Blocked</span>
+                `
+            }
+        }
+
+        // Reset everything
+        function resetAllData() {
+            if (!confirm('⚠️ Reset ALL status data, highlights, and blocked list?\n\nThis cannot be undone.')) return
+            localStorage.removeItem('myTechRestaurantsStatus')
+            restaurantStatuses = {}
+            updateStatusSummary()
+            filterTable()
+            hideBlockedModal()
+            alert('✅ All outreach status data has been reset.')
+        }
+
+        // Populate city dropdown
+        function populateCityFilter() {
+            const cities = [...new Set(allRestaurants.map(r => r.city))].sort()
+            const select = document.getElementById('city-filter')
+            cities.forEach(city => {
+                const option = document.createElement('option')
+                option.value = city
+                option.textContent = city
+                select.appendChild(option)
+            })
+        }
+
+        // Enhanced CSV export: includes Status + every IndexedDB detail field + links
+        async function exportToCSV() {
+            const csvCell = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+            const detailMap = await getAllDetails().catch(() => ({}));
+
+            const baseCols = ['Restaurant Name','City','Phone','Address','Cuisine','Price Level','Website','Status'];
+            const detailLabels = {
+                ownerName:'Owner Name', ownerPhone:'Owner Phone', ownerEmail:'Owner Email',
+                ownerWebsite:'Owner Website', ownerSocial:'Owner Social', ownerNotes:'Owner Notes',
+                gmName:'GM Name', gmPhone:'GM Phone', gmEmail:'GM Email',
+                gmWebsite:'GM Website', gmSocial:'GM Social', gmNotes:'GM Notes',
+                mgrName:'Manager Name', mgrPhone:'Manager Phone', mgrEmail:'Manager Email',
+                notes:'Notes', followUp:'Follow Up Cadence',
+                startDate:'Start Date', nextFollowUp:'Next Follow Up Date',
+                priceOverride:'Price (override)'
+            };
+            const detailCols = FIELD_KEYS.map(k => detailLabels[k] || k);
+            const headers = [...baseCols, ...detailCols, 'Links'];
+            let csv = headers.join(',') + '\n';
+
+            allRestaurants.forEach(r => {
+                const status = getStatus(r.id);
+                const d = detailMap[r.id] || {};
+                const linksStr = (d.links || []).map(l => `${l.title || ''} <${l.url || ''}>`).join(' | ');
+                const row = [
+                    r.name, r.city, r.phone, r.address, r.cuisine, r.price, r.website || '', status,
+                    ...FIELD_KEYS.map(k => d[k] || ''),
+                    linksStr
+                ];
+                csv += row.map(csvCell).join(',') + '\n';
+            });
+
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'myTech.Today_Consolidated_Independent_Restaurants_Chicago_WithStatus.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // THEME (Light / Dark / Large) ----------------------------------
+        function setTheme(mode) {
+            const valid = ['light', 'dark', 'large'];
+            if (!valid.includes(mode)) mode = 'light';
+            document.documentElement.setAttribute('data-theme', mode);
+            try { localStorage.setItem('myTechRestaurantsTheme', mode); } catch (e) {}
+            document.querySelectorAll('.theme-switch button').forEach(b => {
+                b.classList.toggle('active', b.dataset.mode === mode);
+            });
+        }
+        function loadTheme() {
+            let saved = null;
+            try { saved = localStorage.getItem('myTechRestaurantsTheme'); } catch (e) {}
+            if (!saved) {
+                saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            setTheme(saved);
+            const yr = document.getElementById('footer-year');
+            if (yr) yr.textContent = new Date().getFullYear();
+        }
+
+        // Lightweight drag-to-resize for table container
+        function initResizeHandle() {
+            const handle    = document.getElementById('table-resize-handle');
+            const container = document.getElementById('table-container');
+            if (!handle || !container) return;
+            let startY = 0, startH = 0, dragging = false;
+            handle.addEventListener('mousedown', e => {
+                e.preventDefault();
+                startY = e.clientY; startH = container.offsetHeight; dragging = true;
+                document.body.style.userSelect = 'none';
+            });
+            document.addEventListener('mousemove', e => {
+                if (!dragging) return;
+                container.style.maxHeight = Math.max(200, startH + (e.clientY - startY)) + 'px';
+            });
+            document.addEventListener('mouseup', () => { dragging = false; document.body.style.userSelect = ''; });
+        }
+
+        // MAIN INITIALIZATION
+        function initialize() {
+            initTailwind();
+            loadTheme();
+            loadStatuses();
+            populateCityFilter();
+            updateTableHeader();
+            initResizeHandle();
+            const initialFiltered = getFilteredRestaurants();
+            renderTable(initialFiltered);
+            updateStatusSummary();
+            
+            console.log('%c✅ Consolidated Independent Restaurant Directory loaded with Google Maps directions!', 'color:#166534; font-weight:700; font-size:13px');
+            
+            document.addEventListener('keydown', function(e) {
+                if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+                    e.preventDefault();
+                    document.getElementById('search-input').focus();
+                }
+            });
+        }
+
+        // ============ Full IndexedDB Export / Import ============
+        async function exportData() {
+            try {
+                const db = await openDetailsDB();
+                const stores = Array.from(db.objectStoreNames);
+                const dump = { version: db.version, stores: {}, localStorage: {} };
+                await Promise.all(stores.map(name => new Promise((res, rej) => {
+                    const req = db.transaction(name, 'readonly').objectStore(name).getAll();
+                    req.onsuccess = () => { dump.stores[name] = req.result; res(); };
+                    req.onerror  = () => rej(req.error);
+                })));
+                dump.localStorage.myTechRestaurantsStatus = localStorage.getItem('myTechRestaurantsStatus') || '{}';
+                const ts   = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+                const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+                const a    = document.createElement('a');
+                a.href     = URL.createObjectURL(blob);
+                a.download = `restaurant-dataset-${ts}.json`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+            } catch(e) { console.error('[exportData] failed:', e); alert('❌ Export failed: ' + e.message); }
+        }
+
+        function importData() { document.getElementById('import-data-file').click(); }
+
+        async function handleImportData(e) {
+            const file = e.target.files[0]; e.target.value = '';
+            if (!file) return;
+            if (!confirm('This will completely overwrite ALL current data in this browser for this page. Continue?')) return;
+            try {
+                console.log('[importData] reading file:', file.name);
+                const dump = JSON.parse(await file.text());
+                const db   = await openDetailsDB();
+                await Promise.all(Object.keys(dump.stores || {}).map(name => new Promise((res, rej) => {
+                    if (!db.objectStoreNames.contains(name)) return res();
+                    const tx = db.transaction(name, 'readwrite'), store = tx.objectStore(name);
+                    store.clear();
+                    (dump.stores[name] || []).forEach(r => store.put(r));
+                    tx.oncomplete = () => { console.log('[importData] store restored:', name); res(); };
+                    tx.onerror = () => rej(tx.error);
+                })));
+                if (dump.localStorage?.myTechRestaurantsStatus) {
+                    localStorage.setItem('myTechRestaurantsStatus', dump.localStorage.myTechRestaurantsStatus);
+                    loadStatuses();
+                }
+                updateStatusSummary(); filterTable();
+                console.log('[importData] complete ✅');
+                alert('✅ Data imported successfully!');
+            } catch(e) { console.error('[importData] failed:', e); alert('❌ Import failed: ' + e.message); }
+        }
+
+        window.onload = initialize;
+</script>
+
+<!-- FilmBuff Studios fixed CTA -->
+<a href="https://filmbuffstudios.com/" target="_blank" rel="noopener" class="filmbuff-btn" aria-label="FilmBuff Studios – Film &amp; Video Production">
+    <i class="fa-solid fa-film"></i> FilmBuff Studios
+</a>
+<!-- AI Token Guardian fixed CTA -->
+<a href="https://mytech.today/tools/ai-token-guardian.html" target="_blank" rel="noopener" class="ai-token-btn" aria-label="AI Token Guardian">
+    <i class="fa-solid fa-shield-halved"></i> AI Token Guardian
+</a>
+</body>
+</html>
